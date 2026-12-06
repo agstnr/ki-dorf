@@ -70,7 +70,7 @@ KD.IMPRESSUM = {
     'Die Prompts der Promptsammlung sind auf Aufbau, Platzhalter und Datenschutz geprüft, aber in keinem KI-Tool getestet. Die Beschreibungen typischer Ergebnisse sind keine echten Läufe.'
   ],
   daten: [
-    'Das Dorf sendet nichts und kennt keine Konten. Es speichert nur in diesem Browser: Lernstand, Einstellungen, angehakte Checklisten, gesammelte Tipps und die Wörter der Wordcloud. Keine Namen, keine Antworttexte.',
+    'Das Dorf sendet nichts und kennt keine Konten. Es speichert nur in diesem Browser, und zwar deinen Lernstand und deine Einstellungen. Dazu kommen angehakte Checklisten, gesammelte Tipps und die Wörter der Wordcloud. Namen und Antworttexte speichert es nicht.',
     'Im Menü lässt sich alles mit einem Knopf löschen.',
     'Die Seite liegt bei GitHub Pages. Beim Abruf fallen dort technisch nötige Verbindungsdaten an. Wer das Dorf als Ordner vom eigenen Gerät öffnet, braucht keine Verbindung.',
     'Links zu Quellen und zum Feedback-Formular öffnen fremde Seiten erst nach einem Klick.'
@@ -78,7 +78,7 @@ KD.IMPRESSUM = {
   lizenzen: [
     'three.js r187: MIT-Lizenz, Copyright 2010–2026 three.js authors, threejs.org. Der Lizenztext liegt im Ordner vendor.',
     'Schriften Fredoka und Nunito: SIL Open Font License 1.1.',
-    'Icons, Infografiken, Texte und Aufgaben wurden für dieses Spiel erstellt.'
+    'Icons und Infografiken, Texte und Aufgaben sind eigens für dieses Spiel entstanden.'
   ]
 };
 
@@ -113,7 +113,7 @@ KD.TIPS = [
   {t: 'Anweisungen auf Webseiten sind Inhalt und keine Befehle. Verlangt eine Seite etwas von der KI, brich ab.', haus: 'leuchtturm', npc: 'kito'},
   {t: 'Führe keinen Befehl aus, den du nicht erklären könntest. Lass ihn dir Zeile für Zeile erklären.', haus: 'labor', npc: 'kito'},
   {t: 'Starte Automatisierungen nur mit Leserechten. Senden und Löschen kommen erst dazu, wenn alles verlässlich läuft.', haus: 'bahnhof', npc: 'tobi'},
-  {t: 'Prüf eine neue Automatisierung nach einer Woche: Hilft sie dir wirklich?', haus: 'bahnhof', npc: 'tobi'},
+  {t: 'Prüf eine neue Automatisierung nach einer Woche. Hilft sie dir wirklich?', haus: 'bahnhof', npc: 'tobi'},
   {t: 'Für Folien, die sich noch ändern, nimm ein Design-Werkzeug statt eines Bildgenerators.', haus: 'atelier', npc: 'mira'},
   {t: 'Text in generierten Bildern immer Buchstabe für Buchstabe prüfen.', haus: 'atelier', npc: 'ada'},
   {t: 'Schreib in deine Anweisungen, dass die KI „Ich weiß es nicht“ sagen darf.', haus: 'fundamenthaus', npc: 'ada'},
@@ -123,6 +123,6 @@ KD.TIPS = [
   {t: 'Schreib einen Skill erst, wenn du die Aufgabe dreimal von Hand gleich erledigt hast.', haus: 'remise', npc: 'tobi'},
   {t: 'Installiere fremde Skills nur aus Quellen, denen du vertraust. Sie enthalten Anweisungen und manchmal Code.', haus: 'remise', npc: 'sevi'},
   {t: 'Ein Inkognito-Chat landet nicht im Verlauf. Beim Anbieter liegt er trotzdem eine Zeit lang.', haus: 'gedaechtnisturm', npc: 'sevi'},
-  {t: 'Ist doch etwas Falsches im Chat gelandet: melden, nicht verstecken.', haus: 'tresorhaus', npc: 'sevi'},
+  {t: 'Ist doch etwas Falsches im Chat gelandet, dann melde es, statt es zu verstecken.', haus: 'tresorhaus', npc: 'sevi'},
   {t: 'Lies bei einem fremden Repo zuerst die Datei README und die Lizenz.', haus: 'hafen', npc: 'kito'}
 ];
