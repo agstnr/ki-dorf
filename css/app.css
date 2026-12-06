@@ -356,3 +356,14 @@ html.fs-lock,html.fs-lock body{overflow:hidden} .world.fs{position:fixed;inset:0
 .blanksel{font:700 .95em var(--body);min-height:40px;max-width:100%;margin:2px 3px;padding:4px 8px;border-radius:8px;border:2px dashed var(--ink);background:var(--panel);color:var(--ink);vertical-align:baseline}
 .blanksel.is-fine{border-style:solid;border-color:var(--ok)} .blanksel.is-wrong{border-style:solid;border-color:var(--bad);background:var(--bad-bg)}
 .cloze{line-height:2.4}
+
+/* ---------- Bibliothek: Anleitungen, Set-up, Links (Dezember 2026) ---------- */
+.panel.slim{padding:14px 16px;margin-bottom:12px}
+.guide h3{margin:0}
+.gsteps{padding-left:1.4em;display:grid;gap:6px} .gsteps li{padding-left:4px}
+.gtipp{background:var(--paper);border-left:4px solid var(--accent);padding:8px 12px;border-radius:8px}
+.linklist{list-style:none;padding:0;display:grid;gap:8px} .linklist li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.linklist a{font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.linkbtn{font:inherit;font-weight:700;color:var(--accent);background:none;border:0;padding:4px 6px;text-decoration:underline;cursor:pointer;min-height:32px}
+.pcard h4 .chip{margin-left:8px;vertical-align:middle}
+.bibbody > .pills, .pills{flex-wrap:wrap}

@@ -45,6 +45,7 @@ KD.HOUSES = KD.HOUSES.concat([
   look: {wall: 'wall-1', roof: 'roof-5', roofType: 'barrel', emblem: 'gear', kind: 'remise', w: 5, d: 3.8, h: 2.7},
   q0: {q: 'Jeden Montag tippst du dieselbe lange Anweisung für den Wochenbericht. Was wäre klüger?', opts: ['Die Anweisung einmal als Skill speichern.', 'Ein größeres Modell wählen.', 'Die Anweisung jedes Mal kürzer tippen.'], a: 0, why: 'Ein Skill ist eine gespeicherte Arbeitsanweisung. Das Tool nutzt sie, wenn sie zur Aufgabe passt.'},
   cards: [
+    {k: 'Womit du anfängst', v: 'Die Skill-Liste in der Bibliothek nennt Skills für den Start, darunter den humanizer-de zum Herunterladen. Unter „Anleitungen“ steht, wie du einen Skill einschaltest oder hochlädst. Dort steht auch das Set-up der Trainerin.', ic: 'buch'},
     {k: 'Drei Bausteine', v: 'Ein Skill ist eine gespeicherte Arbeitsanweisung. Ein Konnektor verbindet das Tool mit einer App wie Kalender oder Ablage. Ein Plug-in bündelt Skills und Konnektoren zu einem Paket.', fig: 'bausatz', src: ['a_skills', 'a_conn', 'a_plugins']},
     {k: 'Fertige Skills', v: 'Anbieter liefern Skills mit, in Claude etwa für Word und Excel, PowerPoint und PDF. Das Tool setzt sie von selbst ein, wenn sie passen.', ic: 'paket', src: ['a_skills']},
     {k: 'Weg A: beschreiben', v: 'Du sagst, was der Skill können soll, und lässt ihn vom Tool bauen. Gut, wenn du den Ablauf schon genau kennst.', ic: 'zettel', src: ['erf']},
@@ -310,6 +311,7 @@ KD.HOUSES = KD.HOUSES.concat([
   q0: {q: 'Auf GitHub findest du einen Skill mit vielen Sternen. Was sagt die Zahl der Sterne?', opts: ['Dass der Code sicher ist.', 'Dass er vielen aufgefallen ist. Über Sicherheit sagt das wenig.', 'Dass GitHub ihn geprüft hat.'], a: 1, why: 'Verbreitung ist ein Hinweis und kein Beweis. Veröffentlichen kann dort jede Person.'},
   cards: [
     {k: 'GitHub', v: 'Eine Plattform, auf der Code in Ablagen liegt, den Repositories oder kurz Repos. Dort findest du auch Skills und Plug-ins. Veröffentlichen kann jede Person.', ic: 'anker'},
+    {k: 'Wo du weiterliest', v: 'Geprüfte Links zu Skills und Plug-ins stehen in der Bibliothek unter „Links“ und „Skill-Liste“. Dort steht auch, wie du etwas von GitHub als ZIP holst.', ic: 'buch'},
     {k: 'Ein Repo lesen', v: 'Die Datei README erklärt, was das Projekt tut. Die Datei LICENSE sagt, was du damit darfst. Die Liste der Änderungen zeigt, ob es gepflegt wird.', ic: 'datei'},
     {k: 'Vier Prüffragen', v: 'Wer steht dahinter? Welche Lizenz gilt? Wann wurde zuletzt etwas geändert? Wie verbreitet ist es?', ic: 'liste', src: ['erf']},
     {k: 'Was macht der Code?', v: 'Lass dir von deinem KI-Tool erklären, was die Dateien tun, bevor du etwas installierst. Achte auf Zugriffe auf Dateien, Netz und Zugangsdaten.', ic: 'lupe'},
