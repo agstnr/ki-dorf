@@ -11,8 +11,8 @@ function say(t) { if (KD.say) { KD.say(t); } }
 function shuffle(arr, seed) { var a = arr.slice(), s = seed || 7; for (var i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; var j = Math.floor(s / 233280 * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 function seedOf(str) { var s = 0; for (var i = 0; i < str.length; i++) { s = (s * 31 + str.charCodeAt(i)) % 100000; } return s + 1; }
 function btn(cls, label, fn, attrs) { var a = {class: cls, type: 'button', onclick: fn}; for (var k in attrs || {}) { a[k] = attrs[k]; } return h('button', a, label); }
-function isDone(ctx, cid) { return !ctx.round && S.hs(ctx.hid).s[cid]; }
-function finish(ctx, cid, first) { S.record(cid, first, ctx.round); if (ctx.onUnit) { ctx.onUnit(cid, first); } }
+function isDone(ctx, cid) { return !ctx.round && !ctx.silent && S.hs(ctx.hid).s[cid]; }
+function finish(ctx, cid, first) { if (!ctx.silent) { S.record(cid, first, ctx.round); } if (ctx.onUnit) { ctx.onUnit(cid, first); } }
 
 /* ---------- Zuordnen: ziehen oder Karte und Ziel antippen ---------- */
 T.sort = function (root, t, ctx) {
@@ -82,10 +82,11 @@ T.sort = function (root, t, ctx) {
   });
   var open = order.filter(function (o) { return !o.done; }).length;
   if (!open) { status.textContent = 'Alle Karten zugeordnet.'; }
-  KD.add(root, [open ? h('p', {class: 'small'}, 'Erst Karte, dann Ziel wählen.') : null, stack, status, binRow]);
+  KD.add(root, [open ? h('p', {class: 'small howto'}, 'Zieh jede Karte auf das passende Feld. Am Handy geht auch: Karte antippen, dann Feld antippen.') : null, stack, status, binRow]);
 };
 
-/* ---------- Finde den Fehler: Stellen markieren ---------- */
+/* ---------- Finde den Fehler: Stellen markieren (Multiple Choice) ---------- */
+var MARKQ = {Befehl: 'ein Befehl an die KI sind', Slop: 'nach KI-Slop klingen'};
 T.mark = function (root, t, ctx) {
   if (ctx.only) { return markOne(root, t, ctx); }
   var round = 0, rows = t.items.map(function (it, i) { return {it: it, i: i, cid: ctx.hid + '.' + ctx.ti + '.' + i}; });
@@ -109,8 +110,8 @@ T.mark = function (root, t, ctx) {
     if (wrong.length && round < 2) { out.appendChild(fb('hint', wrong.length + (wrong.length === 1 ? ' Stelle stimmt' : ' Stellen stimmen') + ' noch nicht. ' + (t.hint || ''))); say(wrong.length + ' Stellen stimmen noch nicht.'); }
     else { go.hidden = true; out.appendChild(fb('ok', 'Alle Stellen sind aufgelöst.')); say('Alle Stellen sind aufgelöst.'); if (ctx.onAll) { ctx.onAll(); } }
   }
-  if (rows.every(function (r) { return r.lock; })) { go.hidden = true; }
-  KD.add(root, [text, go, out]);
+  var all = rows.every(function (r) { return r.lock; }); if (all) { go.hidden = true; }
+  KD.add(root, [all ? null : h('p', {class: 'small howto'}, 'Tippe alle Sätze an, die ' + (MARKQ[t.label] || 'als „' + t.label + '“ markiert gehören') + '. Mehrere Antworten sind möglich. Dann auf „Prüfen“.'), text, go, out]);
 };
 function markOne(root, t, ctx) {
   var i = ctx.only[0], it = t.items[i], cid = ctx.hid + '.' + ctx.ti + '.' + i, tries = 0, out = h('div', {class: 'fbwrap'});
@@ -168,7 +169,7 @@ T.order = function (root, t, ctx) {
     cur.forEach(function (v, pos) {
       var up = btn('mini', KD.icon('auf'), function () { move(pos, -1); }, {'aria-label': 'Nach oben: ' + t.items[v], disabled: locked || pos === 0, 'data-k': v + 'u'});
       var dn = btn('mini', KD.icon('ab'), function () { move(pos, 1); }, {'aria-label': 'Nach unten: ' + t.items[v], disabled: locked || pos === cur.length - 1, 'data-k': v + 'd'});
-      list.appendChild(h('li', {class: 'orderitem' + (locked ? ' is-fine' : '')}, h('span', {class: 'otext'}, t.items[v]), h('span', {class: 'omove'}, up, dn)));
+      list.appendChild(h('li', {class: 'orderitem' + (locked ? ' is-fine' : '')}, locked ? null : h('span', {class: 'ogrip', 'aria-hidden': 'true'}), h('span', {class: 'otext'}, t.items[v]), h('span', {class: 'omove'}, up, dn)));
     });
     if (focusKey) { var f = list.querySelector('[data-k="' + focusKey + '"]'); if (f && !f.disabled) { f.focus(); } else { var alt = list.querySelector('[data-k="' + focusKey.slice(0, -1) + (focusKey.slice(-1) === 'u' ? 'd' : 'u') + '"]'); if (alt) { alt.focus(); } } }
   }
@@ -184,87 +185,78 @@ T.order = function (root, t, ctx) {
   function end(first) { locked = true; go.hidden = true; draw(); out.appendChild(fb(first ? 'ok' : 'solved', t.why)); finish(ctx, cid, first); if (ctx.onAll) { ctx.onAll(); } }
   if (locked) { go.hidden = true; out.appendChild(fb('ok', t.why)); }
   draw();
-  KD.add(root, [locked ? null : h('p', {class: 'small'}, 'Sortiere die Schritte mit den Pfeiltasten neben der Liste.'), list, go, out]);
+  /* Ziehen mit Maus oder Finger am Griff; die Pfeilknöpfe bleiben für Tastatur und Screenreader */
+  list.addEventListener('pointerdown', function (e) {
+    if (locked || e.button > 0) { return; }
+    var li = e.target.closest && e.target.closest('.orderitem'); if (!li || e.target.closest('button')) { return; }
+    /* Am Touchgerät nur am Griff, sonst ließe sich die Seite nicht mehr scrollen */
+    if (e.pointerType !== 'mouse' && !e.target.closest('.ogrip')) { return; }
+    var from = Array.prototype.indexOf.call(list.children, li), y0 = e.clientY, on = false, pid = e.pointerId;
+    try { li.setPointerCapture(pid); } catch (er) { /* geht auch ohne */ }
+    function mv(ev) { if (ev.pointerId !== pid) { return; } var dy = ev.clientY - y0; if (!on && Math.abs(dy) > 6) { on = true; li.classList.add('dragging'); } if (on) { li.style.transform = 'translateY(' + dy + 'px)'; ev.preventDefault(); } }
+    function up(ev) {
+      li.removeEventListener('pointermove', mv); li.removeEventListener('pointerup', up); li.removeEventListener('pointercancel', up);
+      li.classList.remove('dragging'); li.style.transform = '';
+      if (!on || ev.type === 'pointercancel') { return; }
+      var to = 0; Array.prototype.forEach.call(list.children, function (c, k) { if (k === from) { return; } var r = c.getBoundingClientRect(); if (ev.clientY > r.top + r.height / 2) { to = k < from ? k + 1 : k; } });
+      if (ev.clientY < list.children[0].getBoundingClientRect().top + list.children[0].getBoundingClientRect().height / 2) { to = 0; }
+      if (to !== from) { var v = cur[from]; cur.splice(from, 1); cur.splice(to, 0, v); draw(); say(t.items[v] + ': jetzt an Stelle ' + (to + 1)); }
+    }
+    li.addEventListener('pointermove', mv); li.addEventListener('pointerup', up); li.addEventListener('pointercancel', up);
+  });
+  KD.add(root, [locked ? null : h('p', {class: 'small howto'}, 'Zieh die Schritte in die richtige Reihenfolge, oben steht der erste. Die Pfeile daneben gehen auch. Dann auf „Prüfen“.'), list, go, out]);
 };
 
-/* ---------- Lückentext: Wort wählen, Lücke antippen ---------- */
+/* ---------- Lückentext: pro Lücke ein Auswahlfeld (Single Choice) ---------- */
 T.cloze = function (root, t, ctx) {
-  var cid = ctx.hid + '.' + ctx.ti + '.x', round = 0, sel = null, fill = [], locked = isDone(ctx, cid);
-  var para = h('p', {class: 'cloze'}), pool = h('div', {class: 'pool', role: 'group', 'aria-label': 'Wörter'}), out = h('div', {class: 'fbwrap'}), go = btn('btn', 'Prüfen', check), blanks = [];
-  var words = shuffle(t.blanks.concat(t.pool || []), seedOf(cid)).map(function (w) { return {w: w, used: false}; });
+  var cid = ctx.hid + '.' + ctx.ti + '.x', round = 0, locked = isDone(ctx, cid), sels = [];
+  var para = h('p', {class: 'cloze'}), out = h('div', {class: 'fbwrap'}), go = btn('btn', 'Prüfen', check);
+  var words = shuffle(t.blanks.concat(t.pool || []), seedOf(cid));
   t.text.split(/(\{\d+\})/).forEach(function (part) {
     var m = /^\{(\d+)\}$/.exec(part);
     if (!m) { para.appendChild(document.createTextNode(part)); return; }
-    var n = +m[1], b = btn('blank', '', function () { tapBlank(n); }, {'aria-label': 'Lücke ' + (n + 1) + ', leer'});
-    blanks[n] = b; para.appendChild(b);
+    var n = +m[1], sel = h('select', {class: 'blanksel', 'aria-label': 'Lücke ' + (n + 1)}, [h('option', {value: ''}, 'bitte wählen')].concat(words.map(function (w) { return h('option', {value: w}, w); })));
+    sel.addEventListener('change', function () { sel.classList.remove('is-wrong'); });
+    sels[n] = sel; para.appendChild(sel);
   });
-  function drawPool() {
-    KD.clear(pool);
-    words.forEach(function (o) { if (o.used) { return; } o.b = btn('chipbtn', o.w, function () { sel = sel === o ? null : o; drawPool(); if (sel && sel.b) { sel.b.focus(); } }, {'aria-pressed': sel === o ? 'true' : 'false', disabled: locked}); pool.appendChild(o.b); });
-  }
-  function setBlank(n, o) { fill[n] = o; blanks[n].textContent = o ? o.w : ''; blanks[n].setAttribute('aria-label', 'Lücke ' + (n + 1) + (o ? ': ' + o.w : ', leer')); blanks[n].classList.toggle('filled', !!o); }
-  function tapBlank(n) {
-    if (locked || blanks[n].classList.contains('is-fine')) { return; }
-    if (fill[n]) { fill[n].used = false; setBlank(n, null); }
-    if (sel) { sel.used = true; setBlank(n, sel); sel = null; }
-    drawPool();
-  }
+  function lockAll() { locked = true; go.hidden = true; sels.forEach(function (sl, n) { sl.value = t.blanks[n]; sl.disabled = true; sl.classList.remove('is-wrong'); sl.classList.add('is-fine'); }); }
   function check() {
-    round += 1; var wrong = 0;
-    t.blanks.forEach(function (w, n) {
-      if (fill[n] && fill[n].w === w) { blanks[n].classList.add('is-fine'); }
-      else { wrong += 1; if (fill[n]) { fill[n].used = false; setBlank(n, null); } }
-    });
+    round += 1;
+    var wrong = sels.filter(function (sl, n) { var ok = sl.value === t.blanks[n]; sl.classList.toggle('is-fine', ok); sl.classList.toggle('is-wrong', !ok); if (ok) { sl.disabled = true; } return !ok; }).length;
     KD.clear(out);
     if (!wrong) { end(round === 1); }
-    else if (round < 2) { out.appendChild(fb('hint', wrong + (wrong === 1 ? ' Lücke stimmt' : ' Lücken stimmen') + ' noch nicht. ' + (t.hint || ''))); drawPool(); say(wrong + ' Lücken stimmen noch nicht.'); }
+    else if (round < 2) { out.appendChild(fb('hint', wrong + (wrong === 1 ? ' Lücke stimmt' : ' Lücken stimmen') + ' noch nicht. ' + (t.hint || ''))); say(wrong + ' Lücken stimmen noch nicht.'); }
     else { end(false); }
   }
-  function end(first) { locked = true; go.hidden = true; t.blanks.forEach(function (w, n) { setBlank(n, {w: w}); blanks[n].classList.add('is-fine'); }); KD.clear(pool); out.appendChild(fb(first ? 'ok' : 'solved', t.why)); finish(ctx, cid, first); if (ctx.onAll) { ctx.onAll(); } }
-  if (locked) { t.blanks.forEach(function (w, n) { setBlank(n, {w: w}); blanks[n].classList.add('is-fine'); }); go.hidden = true; out.appendChild(fb('ok', t.why)); } else { drawPool(); }
-  KD.add(root, [locked ? null : h('p', {class: 'small'}, 'Erst Wort, dann Lücke wählen.'), para, pool, go, out]);
+  function end(first) { lockAll(); out.appendChild(fb(first ? 'ok' : 'solved', t.why)); finish(ctx, cid, first); if (ctx.onAll) { ctx.onAll(); } }
+  if (locked) { lockAll(); out.appendChild(fb('ok', t.why)); }
+  KD.add(root, [locked ? null : h('p', {class: 'small howto'}, 'Wähle in jeder Lücke das passende Wort aus der Liste. Dann auf „Prüfen“.'), para, go, out]);
 };
 
-/* ---------- Paare finden: Begriff und Erklärung, in kleinen Runden ---------- */
+/* ---------- Paare finden: Erklärung auf den passenden Begriff ziehen, in Runden zu höchstens vier Begriffen ---------- */
 T.pairs = function (root, t, ctx) {
   var cid = ctx.hid + '.' + ctx.ti + '.x', errors = 0, wrap = h('div'), done = isDone(ctx, cid);
-  var rounds = [], per = 5; for (var i = 0; i < t.pairs.length; i += per) { rounds.push({name: 'Runde ' + (rounds.length + 1), list: t.pairs.slice(i, i + per)}); }
+  var rounds = [], per = 4; for (var i = 0; i < t.pairs.length; i += per) { rounds.push({name: 'Runde ' + (rounds.length + 1), list: t.pairs.slice(i, i + per)}); }
+  /* Ein Rest von einem Paar wird an die Runde davor gehängt */
+  if (rounds.length > 1 && rounds[rounds.length - 1].list.length === 1) { rounds[rounds.length - 2].list = rounds[rounds.length - 2].list.concat(rounds.pop().list); }
   var nPflicht = rounds.length; if (t.bonus && t.bonus.length) { rounds.push({name: 'Bonusrunde', list: t.bonus, bonus: true}); }
   function show(ri) {
     KD.clear(wrap);
-    var R = rounds[ri], sel = null, left = h('div', {class: 'pcol'}), right = h('div', {class: 'pcol'}), out = h('div', {class: 'fbwrap', role: 'status'}), open = R.list.length;
-    var defs = shuffle(R.list.map(function (p, i) { return i; }), seedOf(cid + ri));
-    var L = R.list.map(function (p, i) { var b = btn('pair term', p[0], function () { if (sel) { L[sel.i].setAttribute('aria-pressed', 'false'); } sel = {i: i, tries: (sel && sel.i === i ? sel.tries : 0)}; b.setAttribute('aria-pressed', 'true'); }, {'aria-pressed': 'false'}); left.appendChild(b); return b; });
-    var tries = {};
-    defs.forEach(function (di) {
-      var b = btn('pair def', R.list[di][1], function () {
-        if (!sel) { KD.clear(out).appendChild(fb('hint', 'Wähle zuerst links einen Begriff.')); return; }
-        var ti = sel.i;
-        if (ti === di) { match(ti, b, true); }
-        else { errors += 1; tries[ti] = (tries[ti] || 0) + 1;
-          if (tries[ti] >= 2) { var target = right.querySelector('[data-d="' + ti + '"]'); match(ti, target, false); }
-          else { KD.clear(out).appendChild(fb('hint', 'Das passt nicht zu „' + R.list[ti][0] + '“. Versuch es noch einmal.')); } }
-      }, {'data-d': di});
-      right.appendChild(b);
-    });
-    function match(ti, defBtn, ok) {
-      L[ti].disabled = true; defBtn.disabled = true; L[ti].classList.add('is-fine'); defBtn.classList.add('is-fine'); L[ti].setAttribute('aria-pressed', 'false');
-      var number = R.list.length - open + 1;
-      [L[ti], defBtn].forEach(function (b) {
-        b.prepend(h('span', {class: 'pair-number'}, h('span', {class: 'sr'}, 'Paar '), String(number)));
-      });
-      KD.clear(out).appendChild(fb(ok ? 'ok' : 'solved', 'Paar ' + number)); sel = null; open -= 1;
-      if (!open) { roundDone(); } else { var nx = L.filter(function (x) { return !x.disabled; })[0]; if (nx) { nx.focus(); } }
-    }
+    var R = rounds[ri], out = h('div', {class: 'fbwrap', role: 'status'}), box = h('div');
+    var st = {cats: R.list.map(function (p) { return p[0]; }), hint: 'Welcher Begriff beschreibt genau das?', items: R.list.map(function (p, k) { return {q: p[1], a: k, why: p[0] + ': ' + p[1] + '.'}; })};
+    /* Eigener Kontext: Die Runden zählen nicht einzeln, nur die ganze Aufgabe */
+    var sub = {hid: ctx.hid, ti: ctx.ti + 'r' + ri, round: true, silent: true, onUnit: function (c, first) { if (!first) { errors += 1; } }, onAll: roundDone};
+    T.sort(box, st, sub);
     function roundDone() {
       var last = ri + 1 >= rounds.length, nextBonus = !last && rounds[ri + 1].bonus;
       if (ri + 1 === nPflicht && !done) { done = true; finish(ctx, cid, errors === 0); if (ctx.onAll) { ctx.onAll(); } }
-      if (!last) { var nb = btn('btn' + (nextBonus ? ' ghost' : ' next-action'), nextBonus ? 'Bonusrunde spielen (freiwillig)' : 'Weiter zu ' + rounds[ri + 1].name, function () { show(ri + 1); }); out.appendChild(nb); if (!nextBonus || ctx.round) { nb.focus(); } }
-      else if (R.bonus) { say('Bonusrunde beendet.'); }
+      KD.clear(out);
+      if (!last) { var nb = btn('btn' + (nextBonus ? ' ghost' : ' next-action'), nextBonus ? 'Bonusrunde spielen (freiwillig)' : 'Weiter zu ' + rounds[ri + 1].name, function () { show(ri + 1); }); out.appendChild(nb); nb.focus(); }
+      else { out.appendChild(fb('ok', R.bonus ? 'Bonusrunde geschafft.' : 'Alle Paare gefunden.')); }
     }
-    KD.add(wrap, [h('p', {class: 'scentag'}, R.name + ' · ' + R.list.length + ' Paare'), h('div', {class: 'pairs'}, left, right), out]);
+    KD.add(wrap, [h('p', {class: 'scentag'}, R.name + ' von ' + rounds.length + ' · ' + R.list.length + ' Paare'), box, out]);
   }
-  if (done) { wrap.appendChild(fb('ok', 'Pflichtrunden geschafft.')); wrap.appendChild(btn('btn ghost', 'Noch einmal spielen', function () { errors = 0; show(0); })); if (t.bonus) { wrap.appendChild(btn('btn ghost', 'Bonusrunde spielen (freiwillig)', function () { show(rounds.length - 1); })); } }
+  if (done) { wrap.appendChild(fb('ok', 'Alle Paare gefunden.')); wrap.appendChild(btn('btn ghost', 'Noch einmal spielen', function () { errors = 0; show(0); })); if (t.bonus) { wrap.appendChild(btn('btn ghost', 'Bonusrunde spielen (freiwillig)', function () { show(rounds.length - 1); })); } }
   else { show(0); }
   root.appendChild(wrap);
 };

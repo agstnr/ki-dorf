@@ -339,3 +339,20 @@ html.fs-lock,html.fs-lock body{overflow:hidden} .world.fs{position:fixed;inset:0
   html.fs-lock .hausmain .decknav .btn{padding:8px 14px}
 }
 @media (max-width:920px) and (orientation:landscape){html.fs-lock .hausmain{width:58%}html.fs-lock .hausmain .decknav .dots{display:none}}
+
+/* ---------- Aufgaben: klarere Bedienung (Dezember 2026) ---------- */
+.howto{font-weight:700;color:var(--ink)}
+/* Ankreuzen: sichtbares Kästchen vor jedem Satz */
+.sent{display:flex;gap:10px;align-items:flex-start;width:100%}
+.sent::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border:2px solid var(--ink);border-radius:5px;background:var(--panel)}
+.sent[aria-pressed="true"]::before{content:"✓";display:grid;place-items:center;font:800 .8em/1 var(--body);background:var(--bad);border-color:var(--bad);color:#fff}
+.sent.is-fine::before{border-color:var(--ok)}
+/* Reihenfolge: Griff zum Ziehen */
+.orderitem{cursor:grab;user-select:none;-webkit-user-select:none}
+.orderitem.is-fine{cursor:default}
+.orderitem.dragging{position:relative;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:grabbing}
+.ogrip{flex:none;width:28px;height:40px;margin:-4px 0 -4px -6px;touch-action:none;cursor:grab;background-position:7px 6px;background-image:radial-gradient(circle,var(--ink-soft) 1.6px,transparent 1.8px);background-size:7px 7px;background-repeat:repeat;background-clip:content-box;padding:6px 7px;box-sizing:border-box;opacity:.8}
+/* Lückentext mit Auswahlfeldern */
+.blanksel{font:700 .95em var(--body);min-height:40px;max-width:100%;margin:2px 3px;padding:4px 8px;border-radius:8px;border:2px dashed var(--ink);background:var(--panel);color:var(--ink);vertical-align:baseline}
+.blanksel.is-fine{border-style:solid;border-color:var(--ok)} .blanksel.is-wrong{border-style:solid;border-color:var(--bad);background:var(--bad-bg)}
+.cloze{line-height:2.4}
