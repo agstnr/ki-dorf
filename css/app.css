@@ -293,3 +293,77 @@ html.fs-lock,html.fs-lock body{overflow:hidden} .world.fs{position:fixed;inset:0
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 :root[data-motion="aus"] *,html.paused *{transition:none!important;animation:none!important}
 @media print{.topbar,.foot,.noprint,.pills,.toast,.btn,.back{display:none!important}body{background:#fff;color:#000}.panel,.stage,.bibhaus,.pcard{box-shadow:none;border-color:#000;break-inside:avoid}details{display:block}}
+
+/* ---------- Handy (Dezember 2026) ---------- */
+/* Hilfe: Am Touchgerät nur die Finger-Spalte, am Laptop Tastatur und Maus */
+@media (pointer:coarse){.tbl .c-fine{display:none}}
+@media (pointer:fine){.tbl .c-touch{display:none}}
+/* Karte: Liste mit großen Knöpfen, auf schmalen Schirmen ohne die überlappenden Namen in der Karte */
+.maplist{display:none;list-style:none;padding:0;margin:12px 0 0;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.mlink{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:.95em;line-height:1.2}
+.mlink.next{border-color:var(--c-coral);border-width:3px} .mlink.extra{border-style:dashed}
+.mlnr{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:2px solid var(--ink);background:var(--panel);font-weight:800;font-size:.9em}
+.mlnr.lv1{background:var(--stone)} .mlnr.lv2{background:var(--wall-1)} .mlnr.lv3{background:var(--ok);color:var(--panel)}
+@media (max-width:640px){.maplist{display:grid}.map .m-name{display:none}}
+/* Fortschritt: ganze Zeile gut antippbar */
+.fmain a{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline;min-height:44px;padding:6px 0;align-content:center}
+/* 3D-Dorf außerhalb des Vollbilds: senkrecht wischen scrollt die Seite, Antippen läuft weiter */
+.world:not(.fs) canvas{touch-action:pan-y pinch-zoom}
+/* Vollbild im Haus am Handy hochkant: oben das Haus, unten die Karten. Joystick und Knopf bleiben im sichtbaren Teil. */
+@media (max-width:820px) and (orientation:portrait){
+  html.fs-lock .world.fs.in-room{bottom:auto;height:40%}
+  html.fs-lock .hausmain{top:40%;left:0;right:0;bottom:0;max-height:none;border-radius:18px 18px 0 0;border-width:2px 0 0;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+  html.fs-lock .world.fs.in-room .fs-btn{left:auto;right:10px;top:10px;bottom:auto}
+  html.fs-lock .world.fs.in-room .joy{width:92px;height:92px;left:10px;bottom:10px}
+}
+/* Querformat am Handy: Karten rechts, Haus links */
+@media (max-width:920px) and (orientation:landscape){
+  html.fs-lock .hausmain{top:8px;right:8px;bottom:8px;left:auto;width:52%;max-height:none}
+  html.fs-lock .world.fs.in-room .fs-btn{left:10px;top:10px;bottom:auto}
+}
+/* Kartennavigation schmal: Punkte oben, Zurück und Weiter nebeneinander. Spart am Handy eine Zeile. */
+@media (max-width:560px){
+  .decknav{flex-wrap:wrap;gap:6px 8px;padding-block:6px}
+  .decknav .dots{order:-1;flex-basis:100%;justify-content:center}
+  .decknav .btn{padding:8px 14px}
+}
+/* Vollbild am Handy: Schritte in einer wischbaren Zeile statt zwei */
+@media (max-width:920px){
+  html.fs-lock .hausmain .steps{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  html.fs-lock .hausmain .step{flex:none;padding:6px 12px;font-size:.88em}
+  html.fs-lock .hausmain{gap:8px}
+}
+@media (max-width:920px){
+  html.fs-lock .hausmain .decknav{flex-wrap:wrap;gap:6px 8px;padding-block:6px}
+  html.fs-lock .hausmain .decknav .dots{order:-1;flex-basis:100%;justify-content:center}
+  html.fs-lock .hausmain .decknav .btn{padding:8px 14px}
+}
+@media (max-width:920px) and (orientation:landscape){html.fs-lock .hausmain{width:58%}html.fs-lock .hausmain .decknav .dots{display:none}}
+
+/* ---------- Aufgaben: klarere Bedienung (Dezember 2026) ---------- */
+.howto{font-weight:700;color:var(--ink)}
+/* Ankreuzen: sichtbares Kästchen vor jedem Satz */
+.sent{display:flex;gap:10px;align-items:flex-start;width:100%}
+.sent::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border:2px solid var(--ink);border-radius:5px;background:var(--panel)}
+.sent[aria-pressed="true"]::before{content:"✓";display:grid;place-items:center;font:800 .8em/1 var(--body);background:var(--bad);border-color:var(--bad);color:#fff}
+.sent.is-fine::before{border-color:var(--ok)}
+/* Reihenfolge: Griff zum Ziehen */
+.orderitem{cursor:grab;user-select:none;-webkit-user-select:none}
+.orderitem.is-fine{cursor:default}
+.orderitem.dragging{position:relative;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:grabbing}
+.ogrip{flex:none;width:28px;height:40px;margin:-4px 0 -4px -6px;touch-action:none;cursor:grab;background-position:7px 6px;background-image:radial-gradient(circle,var(--ink-soft) 1.6px,transparent 1.8px);background-size:7px 7px;background-repeat:repeat;background-clip:content-box;padding:6px 7px;box-sizing:border-box;opacity:.8}
+/* Lückentext mit Auswahlfeldern */
+.blanksel{font:700 .95em var(--body);min-height:40px;max-width:100%;margin:2px 3px;padding:4px 8px;border-radius:8px;border:2px dashed var(--ink);background:var(--panel);color:var(--ink);vertical-align:baseline}
+.blanksel.is-fine{border-style:solid;border-color:var(--ok)} .blanksel.is-wrong{border-style:solid;border-color:var(--bad);background:var(--bad-bg)}
+.cloze{line-height:2.4}
+
+/* ---------- Bibliothek: Anleitungen, Set-up, Links (Dezember 2026) ---------- */
+.panel.slim{padding:14px 16px;margin-bottom:12px}
+.guide h3{margin:0}
+.gsteps{padding-left:1.4em;display:grid;gap:6px} .gsteps li{padding-left:4px}
+.gtipp{background:var(--paper);border-left:4px solid var(--accent);padding:8px 12px;border-radius:8px}
+.linklist{list-style:none;padding:0;display:grid;gap:8px} .linklist li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.linklist a{font-weight:700;min-height:32px;display:inline-flex;align-items:center}
+.linkbtn{font:inherit;font-weight:700;color:var(--accent);background:none;border:0;padding:4px 6px;text-decoration:underline;cursor:pointer;min-height:32px}
+.pcard h4 .chip{margin-left:8px;vertical-align:middle}
+.bibbody > .pills, .pills{flex-wrap:wrap}

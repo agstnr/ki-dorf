@@ -10,10 +10,10 @@ KD.HOUSES = [
 {
   id: 'dorfplatz', slot: 0, name: 'Dorfplatz', sub: 'Einstieg und Orientierung', npc: 'mira', ic: 'karte', platz: true,
   cards: [
-    {k: 'So funktioniert das Dorf', v: 'Jedes Haus ist ein Block aus dem Seminar. Du gehst hinein, beantwortest eine Einstiegsfrage, liest ein paar Karten und löst Aufgaben. Mit jeder gelösten Aufgabe wächst das Haus.', ic: 'haus'},
-    {k: 'Du bestimmst den Weg', v: 'Die Häuser stehen in Seminarreihenfolge, du kannst aber überall anfangen. Nichts ist gesperrt, nichts läuft ab, niemand zählt mit.', ic: 'weg'},
+    {k: 'So funktioniert das Dorf', v: 'Jedes Haus ist ein Block aus dem Seminar. Drinnen wartet eine Einstiegsfrage, danach liest du ein paar Karten und löst Aufgaben. Mit jeder gelösten Aufgabe wächst das Haus.', ic: 'haus'},
+    {k: 'Du bestimmst den Weg', v: 'Die Häuser stehen in Seminarreihenfolge, du kannst aber überall anfangen. Kein Haus ist gesperrt und es läuft keine Uhr.', ic: 'weg'},
     {k: 'Die Dorfrunde', v: 'Im Briefkasten liegen Karten aus Häusern, die du schon besucht hast. Bevorzugt kommen die, bei denen du noch unsicher warst. Wiederholen mit Abstand hilft beim Behalten.', ic: 'brief'},
-    {k: 'Die Bibliothek', v: 'Oben im Reiter „Bibliothek“ steht alles als lesbarer Text: Inhalte, Glossar, Promptsammlung und Quellen. Zum Nachschlagen musst du nicht spielen.', ic: 'buch'},
+    {k: 'Die Bibliothek', v: 'Oben im Reiter „Bibliothek“ steht alles als Text zum Nachlesen, auch Anleitungen, Vorlagen und Links. Zum Nachschlagen musst du nicht spielen.', ic: 'buch'},
     {k: 'Was das Dorf speichert', v: 'Nur deinen Lernstand, und nur in diesem Browser. Es gibt kein Konto und keine Verbindung nach außen. Mit dem Spielstand-Code nimmst du den Stand auf ein anderes Gerät mit.', ic: 'schloss'}
   ],
   tasks: [],
@@ -31,22 +31,22 @@ KD.HOUSES = [
   look: {wall: 'wall-5', roof: 'roof-1', roofType: 'gable', emblem: 'blocks', kind: 'school'},
   q0: {q: 'Eine KI nennt dir ein Buch mit Verlag und Erscheinungsjahr. Was weißt du jetzt sicher?', opts: ['Das Buch gibt es, sonst könnte sie es nicht nennen.', 'Noch nichts. Die Angabe kann erfunden sein.', 'Das Buch gibt es, nur das Jahr könnte falsch sein.'], a: 1, why: 'Ein Sprachmodell setzt wahrscheinliche Wörter aneinander. Ob das Ergebnis stimmt, prüft es dabei nicht.'},
   cards: [
-    {k: 'Sprachmodell', v: 'Ein Programm, das aus sehr vielen Texten gelernt hat, welches Wort wahrscheinlich als Nächstes kommt. Alltagsbild: eine sehr belesene Person, die jeden Satz flüssig fortsetzt und dabei nicht nachschlägt.', fig: 'wahrscheinlich', src: ['ji']},
-    {k: 'Prompt und Kontext', v: 'Der Prompt ist dein Auftrag. Der Kontext ist alles, was das Modell dabei sieht: deine Nachricht, der Chat davor, Dateien, Projektanweisungen. Alltagsbild: der Zettel und die Mappe, die du einer Vertretung auf den Tisch legst.', ic: 'zettel'},
-    {k: 'Token und Kontextfenster', v: 'Modelle rechnen in Tokens, das sind Wortstücke. Das Kontextfenster ist die Menge, die auf einmal Platz hat. Ist es voll, fallen frühe Teile weg. Alltagsbild: ein Regal mit fester Breite.', fig: 'kontextfenster', src: ['anbieter']},
-    {k: 'Halluzination', v: 'Eine Antwort, die überzeugend klingt und falsch ist: ein erfundenes Zitat, eine falsche Zahl, eine Quelle, die es nicht gibt.', ic: 'lupe', src: ['ji', 'walters']},
+    {k: 'Sprachmodell', v: 'Ein Programm, das aus sehr vielen Texten gelernt hat, welches Wort wahrscheinlich als Nächstes kommt. Stell dir eine sehr belesene Person vor, die jeden Satz flüssig fortsetzt und dabei nie nachschlägt.', fig: 'wahrscheinlich', src: ['ji']},
+    {k: 'Prompt und Kontext', v: 'Der Prompt ist dein Auftrag. Der Kontext ist alles, was das Modell dabei sieht, also deine Nachricht und der Chat davor, dazu Dateien und Projektanweisungen. Das ist wie der Zettel und die Mappe, die du einer Vertretung auf den Tisch legst.', ic: 'zettel'},
+    {k: 'Token und Kontextfenster', v: 'Modelle rechnen in Tokens, das sind Wortstücke. Das Kontextfenster ist die Menge, die auf einmal Platz hat. Ist es voll, fallen frühe Teile weg, wie bei einem Regal mit fester Breite.', fig: 'kontextfenster', src: ['anbieter']},
+    {k: 'Halluzination', v: 'Eine Antwort, die überzeugend klingt und trotzdem falsch ist. Typisch sind erfundene Zitate und Quellen, die es nicht gibt.', ic: 'lupe', src: ['ji', 'walters']},
     {k: 'Modell', v: 'Anbieter haben mehrere Modelle. Kleinere antworten schneller, größere arbeiten gründlicher. Welche es gibt, steht auf der Seite des Anbieters.', ic: 'zahnrad', src: ['anbieter']},
-    {k: 'Projekt, Memory, Skill, Konnektor, Plug-in', v: 'Projekt: Arbeitsbereich mit eigenen Anweisungen und Dateien. Memory: was sich das Tool über Chats hinweg merkt. Skill: gespeicherte Arbeitsanweisung. Konnektor: Verbindung zu einer App. Plug-in: Paket aus mehreren davon.', fig: 'bausatz', src: ['a_proj', 'a_memory', 'a_skills', 'a_conn', 'a_plugins']},
-    {k: 'Chatbot, Assistent, Agent', v: 'Ein Chatbot antwortet. Ein Assistent oder Agent nutzt zusätzlich Werkzeuge: Dateien öffnen, im Browser klicken, Termine lesen. Je mehr er darf, desto wichtiger sind klare Grenzen.', ic: 'roboter'}
+    {k: 'Projekt, Memory, Skill, Konnektor, Plug-in', v: 'Ein Projekt ist ein Arbeitsbereich mit eigenen Anweisungen und Dateien. Memory ist das, was sich das Tool über Chats hinweg merkt. Ein Skill ist eine gespeicherte Arbeitsanweisung, ein Konnektor die Verbindung zu einer App. Ein Plug-in packt mehrere davon zusammen.', fig: 'bausatz', src: ['a_proj', 'a_memory', 'a_skills', 'a_conn', 'a_plugins']},
+    {k: 'Chatbot, Assistent, Agent', v: 'Ein Chatbot antwortet. Ein Assistent oder Agent nutzt zusätzlich Werkzeuge. Er öffnet zum Beispiel Dateien oder klickt im Browser. Je mehr er darf, desto wichtiger sind klare Grenzen.', ic: 'roboter'}
   ],
   tasks: [
     {type: 'pairs', title: 'Begriffe und Bilder', intro: 'Finde zu jedem Begriff die passende Erklärung.',
-      pairs: [['Sprachmodell', 'Setzt wahrscheinliche Wörter aneinander'], ['Prompt', 'Dein Auftrag an die KI'], ['Kontext', 'Alles, was das Modell beim Antworten sieht'], ['Token', 'Ein Wortstück, in dem Modelle rechnen'], ['Modell', 'Die Variante, die deine Antwort berechnet: schnell oder gründlich'], ['Projekt', 'Arbeitsbereich mit eigenen Anweisungen und Dateien'], ['Memory', 'Was sich das Tool über Chats hinweg merkt'], ['Skill', 'Gespeicherte Arbeitsanweisung für wiederkehrende Aufgaben'], ['Konnektor', 'Verbindung zwischen KI-Tool und einer App'], ['Plug-in', 'Paket aus Skills, Konnektoren und mehr']],
+      pairs: [['Sprachmodell', 'Setzt wahrscheinliche Wörter aneinander'], ['Prompt', 'Dein Auftrag an die KI'], ['Kontext', 'Alles, was das Modell beim Antworten sieht'], ['Token', 'Ein Wortstück, in dem Modelle rechnen'], ['Modell', 'Die Variante, die deine Antwort berechnet, schnell oder gründlich'], ['Projekt', 'Arbeitsbereich mit eigenen Anweisungen und Dateien'], ['Memory', 'Was sich das Tool über Chats hinweg merkt'], ['Skill', 'Gespeicherte Arbeitsanweisung für wiederkehrende Aufgaben'], ['Konnektor', 'Verbindung zwischen KI-Tool und einer App'], ['Plug-in', 'Paket aus Skills, Konnektoren und mehr']],
       bonus: [['Kontextfenster', 'Wie viel Text auf einmal Platz hat'], ['Halluzination', 'Klingt überzeugend, ist falsch'], ['Systemprompt', 'Grundanweisung, die vor deinem Auftrag gilt'], ['Agent', 'Erledigt mehrere Schritte mit Werkzeugen']]},
-    {type: 'sort', title: 'Was steckt dahinter?', cats: ['Halluzination', 'Kontextfenster', 'Token', 'Agent'], hint: 'Frag dich: Ist etwas erfunden, ist etwas weggefallen, wird etwas gezählt oder handelt die KI selbst?',
+    {type: 'sort', title: 'Was steckt dahinter?', cats: ['Halluzination', 'Kontextfenster', 'Token', 'Agent'], hint: 'Ist etwas erfunden oder weggefallen? Wird etwas gezählt oder handelt die KI selbst?',
       items: [
         {q: 'Die KI nennt eine Studie samt Zeitschrift. Die Studie gibt es nicht.', a: 0, why: 'Die Angabe klingt echt und ist erfunden. Das ist eine Halluzination.'},
-        {q: 'Der Chat ist sehr lang. Eine Anweisung vom Anfang wird nicht mehr beachtet.', a: 1, why: 'Ein möglicher Grund: Das Kontextfenster ist voll und frühe Teile fallen weg. Ein neuer Chat mit kurzer Zusammenfassung hilft.'},
+        {q: 'Der Chat ist sehr lang. Eine Anweisung vom Anfang wird nicht mehr beachtet.', a: 1, why: 'Wahrscheinlich ist das Kontextfenster voll und frühe Teile fallen weg. Ein neuer Chat mit kurzer Zusammenfassung hilft.'},
         {q: 'Dein Nutzungslimit wird in kleinen Textstücken gezählt.', a: 2, why: 'Limits und Preise werden meist in Tokens gerechnet.'},
         {q: 'Das Tool öffnet deinen Kalender, sucht einen freien Termin und legt einen Entwurf an.', a: 3, why: 'Wer Werkzeuge nutzt und mehrere Schritte erledigt, ist ein Assistent oder Agent.'},
         {q: 'Die KI gibt ein wörtliches Zitat einer Ministerin wieder, das nirgends zu finden ist.', a: 0, why: 'Erfundene Zitate sind eine typische Halluzination.'}
@@ -56,7 +56,7 @@ KD.HOUSES = [
   einr: {
     title: 'Dein Fundament trägt',
     checkTitle: 'Startklar mit deinem Tool',
-    checks: ['Ich weiß, welches Tool und welchen Tarif ich nutze.', 'Ich weiß, ob mein Tool im Web suchen kann und ob das gerade eingeschaltet ist.', 'Ich weiß, welche Modelle ich auswählen kann.', 'Ich prüfe Fakten, Zahlen und Quellen, bevor ich sie verwende.', 'Bei langen Chats starte ich neu und gebe eine kurze Zusammenfassung mit.'],
+    checks: ['Ich weiß, welches Tool und welchen Tarif ich nutze.', 'Ich weiß, ob mein Tool im Web suchen kann und ob das gerade eingeschaltet ist.', 'Ich weiß, welche Modelle ich auswählen kann.', 'Ich prüfe Zahlen und Quellen, bevor ich sie verwende.', 'Bei langen Chats starte ich neu und gebe eine kurze Zusammenfassung mit.'],
     tplTitle: 'Grundanweisung für dein Tool',
     tpl: 'Grundanweisung\n- Antworte auf Deutsch (Österreich), kurz und konkret.\n- Wenn du etwas nicht weißt, sag das. Erfinde keine Fakten, Zahlen oder Quellen.\n- Kennzeichne, was Annahme ist und was belegt ist.\n- Frag nach, wenn meine Aufgabe unklar ist.',
     note: 'Eine Grundanweisung senkt das Risiko für Fehler. Halluzinationen verhindert sie nicht.'
@@ -67,21 +67,21 @@ KD.HOUSES = [
   look: {wall: 'stone', roof: 'roof-1', roofType: 'flat', emblem: 'lock', kind: 'vault'},
   q0: {q: 'Du tippst einen Satz in ein KI-Tool und drückst auf Senden. Wo liegt der Satz danach?', opts: ['Nur auf meinem Gerät.', 'Auf Rechnern des Anbieters, außerhalb meiner Organisation.', 'Nirgends, er wird sofort gelöscht.'], a: 1, why: 'Mit dem Senden verlässt der Text dein Gerät. Was danach passiert, hängt von Anbieter, Tarif und Einstellungen ab.'},
   cards: [
-    {k: 'Die Ampel', v: 'Grün: darf hinein, etwa veröffentlichte Texte. Gelb: nur anonymisiert und in einem freigegebenen Tool. Rot: nie, etwa Passwörter oder Gesundheitsdaten mit Namen. Interne Vorgaben gehen immer vor.', fig: 'ampel'},
-    {k: 'Personenbezogene Daten', v: 'Alles, was sich auf eine erkennbare Person bezieht: Name, Telefonnummer, aber auch eine Kombination von Angaben, die zusammen auf jemanden führt.', ic: 'person', src: ['dsgvo4']},
+    {k: 'Die Ampel', v: 'Grün darf hinein, etwa veröffentlichte Texte. Gelb nur anonymisiert und in einem freigegebenen Tool. Rot nie, etwa Passwörter oder Gesundheitsdaten mit Namen. Interne Vorgaben gehen immer vor.', fig: 'ampel'},
+    {k: 'Personenbezogene Daten', v: 'Alles, was sich auf eine erkennbare Person bezieht. Das ist der Name oder die Telefonnummer, aber auch eine Kombination von Angaben, die zusammen auf jemanden führt.', ic: 'person', src: ['dsgvo4']},
     {k: 'Besondere Kategorien', v: 'Besonders geschützt sind unter anderem Gesundheit, Religion, politische Meinung, Gewerkschaftszugehörigkeit, ethnische Herkunft und sexuelle Orientierung.', ic: 'herz', src: ['dsgvo9']},
-    {k: 'Datenminimierung', v: 'Nur so viele Daten verwenden, wie die Aufgabe braucht. Für KI heißt das: weglassen oder anonymisieren, was nicht nötig ist.', ic: 'schere', src: ['dsgvo5']},
-    {k: 'Anonymisieren', v: 'Namen, Adressen, Geburtsdaten und Kennnummern entfernen. Achtung: Wer nur „Person A“ schreibt und den Schlüssel behält, hat pseudonymisiert. Das gilt weiter als personenbezogen.', ic: 'maske', src: ['eg26']},
+    {k: 'Datenminimierung', v: 'Nur so viele Daten verwenden, wie die Aufgabe braucht. Was nicht nötig ist, lässt du weg oder anonymisierst es.', ic: 'schere', src: ['dsgvo5']},
+    {k: 'Anonymisieren', v: 'Namen, Adressen, Geburtsdaten und Kennnummern entfernen. Wer nur „Person A“ schreibt und den Schlüssel behält, hat bloß pseudonymisiert. Das gilt weiter als personenbezogen.', ic: 'maske', src: ['eg26']},
     {k: 'Training und Aufbewahrung', v: 'Viele Tools haben eine Einstellung, ob Chats zum Verbessern der Modelle dienen dürfen. In Claude heißt sie „Help Improve our AI models“ und gilt für Free, Pro und Max. Sie löscht keine Chats.', fig: 'reise', src: ['a_train', 'a_retain']},
     {k: 'Organisation und Vertrag', v: 'Nutzt eine Organisation einen Dienst für personenbezogene Daten, braucht es dafür einen Vertrag zur Auftragsverarbeitung. Ob er besteht, klärt die Organisation und nicht der einzelne Chat.', ic: 'vertrag', src: ['dsgvo28', 'a_comm']},
     {k: 'Wenn doch etwas passiert', v: 'Falsches eingegeben? Nach der internen Regel melden, zum Beispiel an die Datenschutzbeauftragten. Den Chat zu löschen ersetzt die Meldung nicht.', ic: 'glocke', src: ['dsgvo33']}
   ],
   tasks: [
     {type: 'sim', sim: 'reise', title: 'Reise einer Eingabe in Claude'},
-    {type: 'sort', title: 'Die Ampel', cats: ['Grün: darf hinein', 'Gelb: nur anonymisiert', 'Rot: nie'], colors: ['g', 'y', 'r'], hint: 'Frag dich: Ist eine Person erkennbar? Ist es vertraulich oder schon öffentlich?',
+    {type: 'sort', title: 'Die Ampel', cats: ['Grün: darf hinein', 'Gelb: nur anonymisiert', 'Rot: nie'], colors: ['g', 'y', 'r'], hint: 'Ist eine Person erkennbar? Ist es vertraulich oder schon öffentlich?',
       items: [
         {q: 'Eine veröffentlichte Pressemitteilung deiner Organisation, die du kürzen willst.', a: 0, why: 'Der Text ist bereits öffentlich.'},
-        {q: 'Ein Gesprächsprotokoll, in dem noch Namen und Orte stehen.', a: 1, why: 'Erst Namen, Orte und Einrichtungen entfernen, dann in ein freigegebenes Tool.'},
+        {q: 'Ein Gesprächsprotokoll, in dem noch Namen und Orte stehen.', a: 1, why: 'Erst alles entfernen, was auf Personen oder Einrichtungen schließen lässt. Dann darf es in ein freigegebenes Tool.'},
         {q: 'Ein Arztbrief von Frau M. Beispiel mit Diagnose und Geburtsdatum.', a: 2, why: 'Gesundheitsdaten einer erkennbaren Person gehören zu den besonderen Kategorien.'},
         {q: 'Dein Passwort für das Intranet, damit die KI beim Login hilft.', a: 2, why: 'Zugangsdaten gibst du nie in ein KI-Tool ein.'},
         {q: 'Die Frage: Wie schreibe ich eine höfliche Absage?', a: 0, why: 'Keine Daten über Personen oder deine Organisation.'},
@@ -127,14 +127,14 @@ KD.HOUSES = [
   cards: [
     {k: 'Kontext', v: 'Die KI antwortet nur auf Basis dessen, was im Gespräch steht. Guter Kontext ist darum der schnellste Weg zu passenden Antworten.', ic: 'zettel', src: ['erf']},
     {k: 'Projekt', v: 'Ein Arbeitsbereich mit eigenen Anweisungen und Dateien. Sie gelten für jeden Chat in diesem Projekt. In Claude gibt es Projekte auch im kostenlosen Tarif, dort höchstens fünf.', fig: 'projekt', src: ['a_proj']},
-    {k: 'Anweisungen', v: 'Wer du bist, für wen du schreibst, was das Ziel ist, welcher Stil und welches Format gelten und was die KI lassen soll.', ic: 'liste'},
+    {k: 'Anweisungen', v: 'Wer du bist und für wen du schreibst. Was das Ziel ist und welche Form der Text haben soll. Und was die KI lassen soll.', ic: 'liste'},
     {k: 'Dateien', v: 'Aktuelle Grundlagen wie Styleguide, Leitfaden oder Musterbeispiele. Lieber wenige gute Dateien als ein ungeordneter Stapel.', ic: 'datei'},
     {k: 'Was nicht hineingehört', v: 'Sensible Daten, veraltete Fassungen, Widersprüchliches. Für Projektdateien gilt dieselbe Ampel wie im Tresorhaus.', ic: 'stopp'},
     {k: 'Pflege', v: 'Ein Projekt ist nie fertig. Liegen Antworten daneben, ergänzt du die Anweisungen. Leg einen Rhythmus fest, zum Beispiel einmal im Quartal.', ic: 'kalender', src: ['erf']}
   ],
   tasks: [
     {type: 'order', title: 'Ein Projekt anlegen', items: ['Aufgabe und Ziel des Projekts in zwei Sätzen festlegen', 'Projekt erstellen und klar benennen', 'Anweisungen eintragen: Rolle, Zielgruppe, Stil, Format, Grenzen', 'Wenige aktuelle Dateien hochladen', 'Testchat mit einer echten Aufgabe führen', 'Anweisungen nach dem Test nachschärfen'], hint: 'Erst denken, dann anlegen, dann füllen, dann testen.', why: 'Wer zuerst das Ziel klärt, lädt nur hoch, was dazu passt. Der Test zeigt, was in den Anweisungen noch fehlt.'},
-    {type: 'sort', title: 'Gehört das ins Projekt?', intro: 'Du legst ein Projekt für den Newsletter des Beispielvereins an.', cats: ['Hinein', 'Draußen lassen'], colors: ['g', 'r'], hint: 'Frag dich: aktuell, nötig und unbedenklich?',
+    {type: 'sort', title: 'Gehört das ins Projekt?', intro: 'Du legst ein Projekt für den Newsletter des Beispielvereins an.', cats: ['Hinein', 'Draußen lassen'], colors: ['g', 'r'], hint: 'Ist die Datei aktuell und nötig? Darf sie überhaupt ins Tool?',
       items: [
         {q: 'Ziel und Zielgruppe des Newsletters in zwei Sätzen', a: 0, why: 'Ohne Ziel und Zielgruppe muss die KI raten.'},
         {q: 'Der aktuelle Styleguide des Vereins', a: 0, why: 'Aktuelle Stilvorgaben sorgen für einen einheitlichen Ton.'},
@@ -161,9 +161,9 @@ KD.HOUSES = [
   q0: {q: '„Schreib eine Einladung zum Sommerfest.“ Was macht die KI mit Datum und Ort?', opts: ['Sie fragt immer nach.', 'Sie lässt beides weg.', 'Sie erfindet oft etwas Plausibles oder setzt Platzhalter.'], a: 2, why: 'Was im Auftrag fehlt, wird mit Wahrscheinlichem gefüllt. Je klarer der Auftrag, desto weniger muss die KI raten.'},
   cards: [
     {k: 'Fünf Bausteine', v: 'Rolle, Aufgabe, Kontext, Format, Prüfauftrag. Nicht jeder Prompt braucht alle fünf.', fig: 'bausteine', src: ['erf']},
-    {k: 'Rolle und Aufgabe', v: 'Rolle: aus welcher Sicht die KI arbeitet. Aufgabe: ein Verb und ein Ergebnis, etwa „Schreibe drei Betreffzeilen“.', ic: 'person'},
-    {k: 'Kontext und Format', v: 'Kontext: alles, was eine neue Kollegin wissen müsste. Format: Länge, Aufbau, Ton, Tabelle oder Fließtext.', ic: 'zettel'},
-    {k: 'Prüfauftrag', v: 'Sag der KI, wie sie ihr Ergebnis absichern soll: Unsicheres kennzeichnen, bei fehlenden Angaben nachfragen, nichts erfinden.', ic: 'haken'},
+    {k: 'Rolle und Aufgabe', v: 'Die Rolle sagt, aus welcher Sicht die KI arbeitet. Die Aufgabe besteht aus einem Verb und einem Ergebnis, etwa „Schreibe drei Betreffzeilen“.', ic: 'person'},
+    {k: 'Kontext und Format', v: 'Kontext ist alles, was eine neue Kollegin wissen müsste. Beim Format legst du Länge und Aufbau fest, etwa Tabelle oder Fließtext.', ic: 'zettel'},
+    {k: 'Prüfauftrag', v: 'Sag der KI, wie sie ihr Ergebnis absichern soll. Sie soll Unsicheres kennzeichnen und nachfragen, statt etwas zu erfinden.', ic: 'haken'},
     {k: 'Promptmaster', v: 'Ein eigenes Projekt, das Prompts für andere Chats schreibt. Du beschreibst grob, was du brauchst. Es fragt nach und liefert einen fertigen Prompt.', ic: 'stern'},
     {k: 'Modellwahl', v: 'Schnelle Modelle reichen für kurze, einfache Aufgaben. Gründliche lohnen sich bei langen, schwierigen oder heiklen Aufgaben und belasten dein Limit oft stärker.', ic: 'waage', src: ['anbieter']},
     {k: 'Limit erreicht?', v: 'Neuer Chat für ein neues Thema. Nur die nötigen Auszüge einfügen. Oft gebrauchte Dateien ins Projekt legen. Gewünschte Länge angeben.', ic: 'uhr', src: ['anbieter']}
@@ -172,12 +172,12 @@ KD.HOUSES = [
     {type: 'build', title: 'Prompt-Werkstatt: Sommerfest', intro: 'Wähle für jeden Baustein die stärkere Formulierung.', weak: 'Schreib eine Einladung zum Sommerfest.',
       slots: [
         {k: 'Rolle', opts: ['Du bist eine KI.', 'Du schreibst für den Beispielverein, einen Nachbarschaftsverein mit 200 Mitgliedern.'], a: 1, why: 'Die Rolle sagt, aus welcher Sicht und für wen geschrieben wird.'},
-        {k: 'Aufgabe', opts: ['Schreib eine Einladung zum Sommerfest am 4. Juli um 15 Uhr im Vereinsgarten.', 'Mach was Schönes zum Sommerfest.'], a: 0, why: 'Ein Verb, ein Ergebnis und die Fakten, die sonst erfunden würden.'},
+        {k: 'Aufgabe', opts: ['Schreib eine Einladung zum Sommerfest am 4. Juli um 15 Uhr im Vereinsgarten.', 'Mach was Schönes zum Sommerfest.'], a: 0, why: 'Ein Verb und ein Ergebnis. Dazu die Fakten, die sonst erfunden würden.'},
         {k: 'Kontext', opts: ['Es kommen Leute.', 'Zielgruppe: Mitglieder mit Familien. Anmeldung bis 25. Juni an fest@beispiel.example.'], a: 1, why: 'Zielgruppe und Anmeldeweg kann die KI nicht wissen.'},
         {k: 'Format', opts: ['Ton herzlich, per Du, höchstens 80 Wörter.', 'Nicht zu lang.'], a: 0, why: '„Nicht zu lang“ ist für jede Person etwas anderes. Eine Zahl ist eindeutig.'},
         {k: 'Prüfauftrag', opts: ['Sei kreativ.', 'Erfinde keine Angaben. Wenn etwas fehlt, setz [Platzhalter] und sag es mir.'], a: 1, why: 'So siehst du sofort, wo die KI etwas nicht wusste.'}
       ],
-      result: 'Typisches Ergebnis: eine Einladung mit richtigem Datum, Ort und Anmeldeweg, im Du-Ton, in etwa 80 Wörtern. Ohne die Bausteine entsteht meist ein längerer Text mit erfundenem Datum oder Platzhaltern.',
+      result: 'Meist kommt eine Einladung mit richtigem Datum und Anmeldeweg heraus, im Du-Ton und in etwa 80 Wörtern. Ohne die Bausteine entsteht meist ein längerer Text mit erfundenem Datum oder Platzhaltern.',
       criteria: ['Steht drin, was genau entstehen soll?', 'Hat die KI den Kontext, den eine neue Kollegin bräuchte?', 'Sind Länge und Format genannt?', 'Weiß die KI, was sie bei fehlenden Angaben tun soll?']},
     {type: 'sort', title: 'Welcher Baustein ist das?', cats: ['Rolle', 'Aufgabe', 'Kontext', 'Format', 'Prüfauftrag'], hint: 'Wer, was, womit, wie, wie abgesichert?',
       items: [
@@ -213,11 +213,11 @@ KD.HOUSES = [
     {k: 'Floskel-Rahmen', v: 'Ein Einstieg wie „In der heutigen Zeit“ und ein Schluss, der alles noch einmal zusammenfasst.', ic: 'rahmen', src: ['erf']},
     {k: '„Nicht nur, sondern auch“', v: 'Gegenüberstellungen und Dreierlisten, die groß klingen und wenig sagen.', ic: 'drei', src: ['erf']},
     {k: 'Glatt und leer', v: 'Gleichmäßige Satzlängen, keine eigene Haltung, keine Namen, Zahlen oder Orte.', ic: 'welle', src: ['erf']},
-    {k: 'KI-Slop', v: 'Unreflektiert übernommener KI-Text: allgemein, aufgebläht, faktisch wackelig. Er entsteht meist durch zu wenig Kontext und einen ungeprüften ersten Entwurf.', ic: 'tropfen'},
+    {k: 'KI-Slop', v: 'So nennt man KI-Text, der ungeprüft übernommen wurde. Er ist allgemein und aufgebläht, oft auch faktisch wackelig. Er entsteht meist durch zu wenig Kontext und einen ungeprüften ersten Entwurf.', ic: 'tropfen'},
     {k: 'Kennzeichnen', v: 'Ob und wie du KI-Einsatz angibst, regelt deine Organisation. Für täuschend echte Bilder, Ton- und Videoaufnahmen gilt in der EU seit 2. August 2026 eine Pflicht zur Offenlegung.', ic: 'etikett', src: ['kivo50']}
   ],
   tasks: [
-    {type: 'mark', title: 'Finde den Slop', intro: 'Das ist der Anfang eines Newsletters. Markiere die Sätze, die leer und austauschbar sind.', label: 'Slop', hint: 'Frag bei jedem Satz: Steht etwas Konkretes drin, das nur hier passt?',
+    {type: 'mark', title: 'Finde den Slop', intro: 'Das ist der Anfang eines Newsletters. Markiere die Sätze, die leer und austauschbar sind.', label: 'Slop', hint: 'Steht in dem Satz etwas Konkretes, das nur hier passt?',
       items: [
         {t: 'In der heutigen schnelllebigen Zeit ist digitale Kommunikation wichtiger denn je.', bad: true, why: 'Floskel-Einstieg. Der Satz passt zu jedem Thema.'},
         {t: 'Unser Team hat es sich zur Aufgabe gemacht, nicht nur Informationen zu vermitteln, sondern echte Mehrwerte zu schaffen.', bad: true, why: '„Nicht nur, sondern“ ohne Inhalt. Was der Mehrwert ist, bleibt offen.'},
@@ -226,14 +226,14 @@ KD.HOUSES = [
         {t: 'Die Teilnahme ist kostenlos, bitte melden Sie sich bis Freitag unter anmeldung@beispiel.example an.', bad: false, why: 'Konkret: Preis, Frist und Kontakt.'},
         {t: 'Zusammenfassend lässt sich sagen, dass diese Initiative einen wichtigen Beitrag zu einer besseren Zukunft leistet.', bad: true, why: 'Floskel-Schluss. Er behauptet etwas, das nirgends belegt wird.'}
       ]},
-    {type: 'sort', title: 'Welches Muster?', intro: 'Wähle das auffälligste Muster.', cats: ['Floskel-Rahmen', 'Dreierliste', 'Nicht nur, sondern', 'Konkret und in Ordnung'], hint: 'Zähl Aufzählungen, such nach Gegenüberstellungen, prüf Anfang und Schluss.',
+    {type: 'sort', title: 'Welches Muster?', intro: 'Wähle das auffälligste Muster.', cats: ['Floskel-Rahmen', 'Dreierliste', 'Nicht nur, sondern', 'Konkret und in Ordnung'], hint: 'Zähl die Aufzählungen und such nach Gegenüberstellungen. Anfang und Schluss verraten auch viel.',
       items: [
         {q: '„Abschließend bleibt festzuhalten, dass Zusammenarbeit der Schlüssel zum Erfolg ist.“', a: 0, why: 'Ein Schlusssatz, der nur zusammenfasst und zu allem passt.'},
         {q: '„Wir arbeiten transparent, innovativ und zukunftsorientiert.“', a: 1, why: 'Drei Schlagwörter ohne Beleg.'},
         {q: '„Es geht nicht nur um Zahlen, sondern um Menschen.“', a: 2, why: 'Gegenüberstellung, die groß klingt und offen lässt, was gemeint ist.'},
         {q: '„Im Oktober kamen 43 Personen zur Sprechstunde, zwölf mehr als im September.“', a: 3, why: 'Zahl, Zeitraum, Vergleich: konkret.'}
       ]},
-    {type: 'cloze', title: 'Slop überarbeiten', intro: 'Mach aus dem leeren Satz einen konkreten.', text: 'Vorher: „Unser Angebot schafft echten Mehrwert für alle Beteiligten.“ Nachher: „Seit {0} berät unser Team {1} kostenlos zu {2}. Anmeldung unter {3}.“', blanks: ['März', 'jeden Dienstag', 'Mietfragen', 'beratung@beispiel.example'], pool: ['nachhaltig', 'ganzheitlich'], hint: 'Wann, wie oft, wozu, wie erreichbar?', why: 'Zeitpunkt, Häufigkeit, Thema und Kontakt ersetzen das Wort „Mehrwert“. Die Angaben musst du selbst liefern, die KI kennt sie nicht.'}
+    {type: 'cloze', title: 'Slop überarbeiten', intro: 'Mach aus dem leeren Satz einen konkreten.', text: 'Vorher: „Unser Angebot schafft echten Mehrwert für alle Beteiligten.“ Nachher: „Seit {0} berät unser Team {1} kostenlos zu {2}. Anmeldung unter {3}.“', blanks: ['März', 'jeden Dienstag', 'Mietfragen', 'beratung@beispiel.example'], pool: ['nachhaltig', 'ganzheitlich'], hint: 'Wann, wie oft, wozu, wie erreichbar?', why: 'Konkrete Angaben zu Zeit und Thema ersetzen das Wort „Mehrwert“. Die Angaben musst du selbst liefern, die KI kennt sie nicht.'}
   ],
   einr: {
     title: 'Dein Detektivbüro ist eingerichtet',
@@ -251,8 +251,8 @@ KD.HOUSES = [
   cards: [
     {k: 'Warum klingt KI gleich?', v: 'Ohne weitere Angaben schreibt eine KI im Durchschnitt vieler Texte. Mit einem Stilprofil zeigst du ihr, wie du schreibst.', ic: 'welle', src: ['erf']},
     {k: 'Nur eigene Texte', v: 'Nimm Texte, die du selbst und ohne KI geschrieben hast. Texte anderer zeigen deren Stil und gehören ihnen.', ic: 'person'},
-    {k: 'Auswählen', v: 'Fünf bis zehn Texte verschiedener Art, etwa E-Mail, Beitrag und Bericht. Entferne vorher Namen und Vertrauliches.', ic: 'stapel'},
-    {k: 'Stilprofil', v: 'Die KI beschreibt Satzlänge, Wortwahl, Ton, Anrede, typische Wendungen und was du nie schreibst. Du korrigierst und speicherst das als Datei oder Projektanweisung.', ic: 'datei'},
+    {k: 'Auswählen', v: 'Fünf bis zehn Texte verschiedener Art, etwa E-Mails und Berichte. Entferne vorher Namen und Vertrauliches.', ic: 'stapel'},
+    {k: 'Stilprofil', v: 'Die KI beschreibt, wie lang deine Sätze sind und welche Wörter du wählst. Sie notiert auch typische Wendungen und was du nie schreibst. Du korrigierst das und speicherst es als Datei oder Projektanweisung.', ic: 'datei'},
     {k: 'Zweiter Durchgang', v: 'Lass jeden Entwurf auf typische KI-Muster prüfen und in deinem Stil umschreiben. Manche nennen das Humanizer.', ic: 'lupe'},
     {k: 'Grenzen', v: 'Deine eigenen Texte bleiben der Maßstab. Was du nicht selbst gelesen hast, schickst du nicht ab.', ic: 'stopp'}
   ],
@@ -266,15 +266,15 @@ KD.HOUSES = [
         {q: 'Eine E-Mail von dir, aus der du Namen und Details entfernt hast.', a: 0, why: 'Eigener Text, vorher anonymisiert.'},
         {q: 'Ein Text, den du mit einem KI-Tool „verbessert“ hast.', a: 1, why: 'Darin steckt nicht mehr nur dein Stil.'}
       ]},
-    {type: 'order', title: 'Vom Text zum Profil', items: ['Eigene Texte sammeln, die ohne KI entstanden sind', 'Namen und Vertrauliches entfernen', 'Die KI den Stil beschreiben lassen, mit Belegstellen', 'Beschreibung lesen und korrigieren', 'Profil als Datei oder Projektanweisung speichern', 'Testtext schreiben lassen und mit einem eigenen vergleichen'], hint: 'Erst sammeln und bereinigen, dann analysieren, dann prüfen.', why: 'Die Korrektur vor dem Speichern ist wichtig: Die KI beschreibt deinen Stil manchmal freundlicher oder glatter, als er ist.'},
+    {type: 'order', title: 'Vom Text zum Profil', items: ['Eigene Texte sammeln, die ohne KI entstanden sind', 'Namen und Vertrauliches entfernen', 'Die KI den Stil beschreiben lassen, mit Belegstellen', 'Beschreibung lesen und korrigieren', 'Profil als Datei oder Projektanweisung speichern', 'Testtext schreiben lassen und mit einem eigenen vergleichen'], hint: 'Erst sammeln und bereinigen. Danach analysieren und prüfen.', why: 'Korrigier das Profil vor dem Speichern, denn die KI beschreibt deinen Stil manchmal glatter, als er ist.'},
     {type: 'build', title: 'Prompt-Werkstatt: Stilprofil', weak: 'Analysiere meinen Schreibstil.',
       slots: [
         {k: 'Aufgabe', opts: ['Beschreibe meinen Schreibstil als Anweisung für eine KI.', 'Sag mir, wie ich schreibe.'], a: 0, why: 'Das Ergebnis soll später als Anweisung dienen. Das muss im Auftrag stehen.'},
-        {k: 'Kontext', opts: ['Hier sind Texte.', 'Hier sind sieben Texte, die ich selbst und ohne KI geschrieben habe: drei E-Mails, zwei Beiträge, zwei Berichte.'], a: 1, why: 'Anzahl, Herkunft und Art der Texte helfen der KI, Muster von Zufall zu trennen.'},
+        {k: 'Kontext', opts: ['Hier sind Texte.', 'Hier sind sieben Texte, die ich selbst und ohne KI geschrieben habe: drei E-Mails, zwei Beiträge, zwei Berichte.'], a: 1, why: 'Wenn die KI weiß, wie viele Texte es sind und woher sie kommen, trennt sie Muster besser von Zufall.'},
         {k: 'Format', opts: ['Gliedere nach Satzlänge, Wortwahl, Ton, Anrede, typischen Wendungen und dem, was ich nie schreibe.', 'Schreib einen schönen Absatz darüber.'], a: 0, why: 'Feste Punkte machen das Profil vergleichbar und später leicht zu korrigieren.'},
         {k: 'Prüfauftrag', opts: ['Belege jede Beobachtung mit einer kurzen Stelle aus meinen Texten. Erfinde keine Merkmale.', 'Sei ehrlich.'], a: 0, why: 'Mit Belegstellen kannst du jede Behauptung über deinen Stil nachprüfen.'}
       ],
-      result: 'Typisches Ergebnis: eine Liste mit sechs Abschnitten, je zwei bis vier Beobachtungen und einem kurzen Zitat aus deinen Texten. Manches wirst du streichen, weil es nur in einem Text vorkommt.',
+      result: 'Meist entsteht eine Liste mit sechs Abschnitten, jeweils mit ein paar Beobachtungen und einem kurzen Zitat aus deinen Texten. Manches wirst du streichen, weil es nur in einem Text vorkommt.',
       criteria: ['Stammen alle Texte von mir und sind ohne KI entstanden?', 'Sind Namen und Vertrauliches entfernt?', 'Verlangt der Auftrag Belegstellen?', 'Weiß ich, wo ich das Profil speichere?']}
   ],
   einr: {
@@ -293,13 +293,13 @@ KD.HOUSES = [
   cards: [
     {k: 'KI erfindet Quellen', v: 'Eine KI kann Quellen erfinden, verwechseln oder falsch wiedergeben. In einer Untersuchung zu ChatGPT war ein erheblicher Teil der gelieferten Literaturangaben erfunden.', ic: 'lupe', src: ['walters', 'ji']},
     {k: 'Die Prüfroutine', v: 'Quelle verlangen. Original öffnen. Aussage im Original suchen. Stand prüfen. Unsicheres kennzeichnen lassen.', fig: 'pruefweg'},
-    {k: 'Primär vor sekundär', v: 'Wenn möglich zum Original gehen: Gesetz, Studie, Leitlinie, offizielle Statistik. Zusammenfassungen anderer können Fehler weitertragen.', ic: 'saeulen'},
+    {k: 'Primär vor sekundär', v: 'Geh wenn möglich zum Original, also zum Gesetz oder zur Studie selbst. Zusammenfassungen anderer können Fehler weitertragen.', ic: 'saeulen'},
     {k: 'Zweite Quelle', v: 'Für wichtige Aussagen eine unabhängige Bestätigung suchen.', ic: 'zwei'},
-    {k: 'Nicht auffindbar?', v: 'Dann gilt die Aussage als unbelegt: streichen oder so kennzeichnen. Überleg, welche Art von Quelle nötig wäre.', ic: 'stopp'}
+    {k: 'Nicht auffindbar?', v: 'Dann gilt die Aussage als unbelegt. Streich sie oder kennzeichne sie so. Überleg, welche Art von Quelle nötig wäre.', ic: 'stopp'}
   ],
   tasks: [
-    {type: 'order', title: 'Die Prüfroutine', items: ['Quelle mit Titel, Herausgeber und Datum verlangen', 'Original selbst öffnen', 'Zahl oder Satz im Original suchen', 'Stand prüfen: Gibt es eine neuere Fassung?', 'Für Wichtiges eine zweite Quelle suchen', 'Was offen bleibt, als unbelegt kennzeichnen'], hint: 'Vom Verlangen über das Öffnen zum Vergleichen.', why: 'Erst wenn du die Aussage im Original gefunden hast, lohnt sich die Frage nach Stand und zweiter Quelle.'},
-    {type: 'sort', title: 'Übernehmen oder nicht?', intro: 'Entscheide anhand der Prüfnotiz.', cats: ['Übernehmen', 'Nicht übernehmen'], colors: ['g', 'r'], hint: 'Lies die Prüfnotiz genau: Existiert die Quelle, steht es dort, ist sie aktuell?',
+    {type: 'order', title: 'Die Prüfroutine', items: ['Quelle mit Titel, Herausgeber und Datum verlangen', 'Original selbst öffnen', 'Zahl oder Satz im Original suchen', 'Gibt es eine neuere Fassung?', 'Für Wichtiges eine zweite Quelle suchen', 'Was offen bleibt, als unbelegt kennzeichnen'], hint: 'Vom Verlangen über das Öffnen zum Vergleichen.', why: 'Erst wenn du die Aussage im Original gefunden hast, lohnt sich die Frage nach Stand und zweiter Quelle.'},
+    {type: 'sort', title: 'Übernehmen oder nicht?', intro: 'Entscheide anhand der Prüfnotiz.', cats: ['Übernehmen', 'Nicht übernehmen'], colors: ['g', 'r'], hint: 'Lies die Prüfnotiz genau. Gibt es die Quelle und steht die Aussage dort wirklich?',
       items: [
         {q: 'Laut einer Befragung nutzen 62 % der Menschen im Beispielland Gesundheitsinformationen zuerst online.', d: [['Quelle laut KI', 'Institut für Gesundheitskommunikation Musterstadt, 2025'], ['Prüfnotiz', 'Link geöffnet. Titel und Herausgeber stimmen, die Zahl steht auf Seite 4.']], a: 0, why: 'Existenz, Zahl und Datum stimmen mit dem Original überein.'},
         {q: 'Eine Metaanalyse von 2024 belegt, dass Erinnerungsnachrichten die Teilnahme klar erhöhen.', d: [['Quelle laut KI', 'Dr. H. Lindner, „Reminder Effects Revisited“, 2024'], ['Prüfnotiz', 'Weder beim Verlag noch in der Fachdatenbank gibt es einen Eintrag zu Titel oder Autor.']], a: 1, why: 'Erfundene Quelle. Ohne auffindbare Quelle darf die Aussage nicht übernommen werden.'},

@@ -71,10 +71,12 @@ function helpBody() {
   var tut = ['Jedes Haus ist ein Block aus dem Seminar. Such dir eines auf der Karte aus oder lauf hin.', 'Im Haus: Einstiegsfrage, ein paar Karten zum Lesen, dann Aufgaben. Nichts ist gesperrt.', 'Beim ersten Fehlversuch bekommst du einen Hinweis, beim zweiten die Auflösung mit Begründung. Es gibt keine Uhr und keine Punkte.', 'Im Briefkasten auf dem Dorfplatz liegt die Dorfrunde: fünf Karten zum Wiederholen. Alles zum Nachlesen steht in der Bibliothek.'];
   return [h('h3', null, 'So geht es'), h('ol', {class: 'tut'}, tut.map(function (t) { return h('li', null, t); })),
     h('h3', null, 'Steuerung'),
-    h('div', {class: 'tablewrap'}, h('table', {class: 'tbl'}, h('thead', null, h('tr', null, ['Was', 'Tastatur', 'Finger', 'Maus'].map(function (x) { return h('th', {scope: 'col'}, x); }))),
-      h('tbody', null, rows.map(function (r) { return h('tr', null, h('th', {scope: 'row'}, r[0]), h('td', null, r[1]), h('td', null, r[2]), h('td', null, r[3])); })))),
+    h('div', {class: 'tablewrap'}, h('table', {class: 'tbl'}, h('thead', null, h('tr', null, ['Was', 'Tastatur', 'Finger', 'Maus'].map(function (x, i) { return h('th', {scope: 'col', class: HCOL[i]}, x); }))),
+      h('tbody', null, rows.map(function (r) { return h('tr', null, h('th', {scope: 'row'}, r[0]), h('td', {class: HCOL[1]}, r[1]), h('td', {class: HCOL[2]}, r[2]), h('td', {class: HCOL[3]}, r[3])); })))),
     h('p', {class: 'small'}, 'Das 3D-Dorf ist freiwillig. Alles geht auch über die Karte und die 2D-Ansicht (im Menü umschalten).')];
 }
+/* Spalten der Steuerungstabelle: Am Handy zeigt sie nur Finger, am Laptop Tastatur und Maus. */
+var HCOL = [null, 'c-fine', 'c-touch', 'c-fine'];
 function openHelp(from) { D.seenHelp = true; S.save(); openDlg('Hilfe', helpBody(), from); }
 
 function seg(label, opts, cur, fn) {
@@ -133,6 +135,14 @@ function mapSvg(curId) {
   posDot = s('circle', {cx: 0, cy: 19.8, r: 1.3, class: 'm-ich'}); posDot.setAttribute('visibility', 'hidden'); kids.push(posDot);
   return s('svg', {viewBox: '-39 -34 78 70', class: 'map', role: 'group', 'aria-label': 'Karte des Dorfs. Jedes Haus ist ein Link.'}, kids);
 }
+/* Am Handy sind die Häuser auf der Karte zu klein zum Antippen. Darum steht darunter dieselbe Liste mit großen Knöpfen. */
+function mapList() {
+  var next = S.nextHouse();
+  return h('ul', {class: 'maplist', 'aria-label': 'Alle Häuser'}, KD.HOUSES.map(function (x, n) {
+    var lv = S.level(x);
+    return h('li', null, link('#haus/' + x.id, [h('span', {class: 'mlnr lv' + lv, 'aria-hidden': 'true'}, String(n + 1)), h('span', null, x.name)], 'mlink' + (next && next.id === x.id ? ' next' : '') + (x.extra ? ' extra' : ''), {'aria-label': (n + 1) + ', ' + x.name + '. ' + LV[lv]}));
+  }));
+}
 function legend() { return h('ul', {class: 'legend'}, [['lv0', 'Bauplatz'], ['lv1', 'Fundament'], ['lv2', 'Gebaut'], ['lv3', 'Eingerichtet'], ['next', 'Empfohlen']].map(function (l) { return h('li', null, h('span', {class: 'lg ' + l[0], 'aria-hidden': 'true'}), l[1]); })); }
 
 /* ---------- Dorf ---------- */
@@ -148,7 +158,7 @@ function viewDorf() {
       next ? link('#haus/' + next.id, ['Weiter: ', next.name, ' ', KD.icon('pfeil')], 'btn') : h('p', {class: 'okline'}, KD.icon('haken'), ' Alle Seminarhäuser stehen.')),
     threeD ? h('section', {class: 'worldwrap', 'aria-label': '3D-Dorf'}, world) : null,
     h('div', {class: 'dorfgrid'},
-      h('section', {class: 'panel', 'aria-labelledby': 'map-h'}, h('h2', {id: 'map-h'}, 'Karte'), mapSvg(null), legend(),
+      h('section', {class: 'panel', 'aria-labelledby': 'map-h'}, h('h2', {id: 'map-h'}, 'Karte'), mapSvg(null), legend(), mapList(),
         h('p', {class: 'small'}, 'Nummern in Seminarreihenfolge. 15 bis 17 sind Zusatzhäuser zum Selbststudium.')),
       h('div', {class: 'stackcol'},
         h('section', {class: 'panel tipday', 'aria-labelledby': 'tip-h'}, h('h2', {id: 'tip-h'}, 'Tipp des Tages'), h('div', {class: 'npcsay'}, tn ? npcFace(tn) : null, h('div', null, h('p', {class: 'tip'}, tip.t), h('p', {class: 'small'}, tn ? tn.name + ', ' + tn.beruf : ''), KD.BYID[tip.haus] ? link('#haus/' + tip.haus, 'Mehr dazu: ' + KD.BYID[tip.haus].name, 'more') : null))),
@@ -350,6 +360,26 @@ function promptCard(p) {
   return h('article', {class: 'pcard'}, h('h4', null, p.t), h('pre', null, p.p), h('div', {class: 'row'}, btn('btn ghost', [KD.icon('kopie'), ' Kopieren'], function () { KD.copy(p.p, msg, 'Kopiert.'); }, {'aria-label': 'Prompt kopieren: ' + p.t}), msg),
     h('dl', {class: 'kv'}, h('dt', null, 'Warum das funktioniert'), h('dd', null, p.w), h('dt', null, 'Was typischerweise entsteht'), h('dd', null, p.e)));
 }
+function guideCard(a) {
+  return h('article', {class: 'guide panel slim', id: 'anl-' + KD.ANLEITUNGEN.indexOf(a)}, h('h3', null, a.t), h('p', {class: 'small'}, a.tarif),
+    h('ol', {class: 'gsteps'}, a.steps.map(function (x) { return h('li', null, x); })),
+    a.tipp ? h('p', {class: 'gtipp'}, KD.icon('hilfe'), ' ', a.tipp) : null,
+    h('p', {class: 'row'}, a.link ? link(a.link, 'Hilfeseite öffnen', 'ext', {target: '_blank', rel: 'noopener noreferrer'}) : null, a.haus && KD.BYID[a.haus] ? link('#haus/' + a.haus, ['Zum ' + KD.BYID[a.haus].name, ' ', KD.icon('pfeil')], 'more') : null));
+}
+function copyBlock(title, text) {
+  var msg = h('span', {class: 'small', role: 'status'});
+  return [h('div', {class: 'tplhead'}, h('h3', null, title), btn('btn ghost', [KD.icon('kopie'), ' Kopieren'], function () { KD.copy(text, msg, 'Kopiert.'); }, {'aria-label': title + ' kopieren'}), msg), h('pre', null, text)];
+}
+function setupView() {
+  var S2 = KD.SETUP;
+  return [h('h2', null, 'Mein fixes KI-Set-up: Vorlage'), h('p', null, S2.intro),
+    h('h3', null, 'Was ist was'), h('div', {class: 'tablewrap'}, h('table', {class: 'tbl'}, h('thead', null, h('tr', null, ['Baustein', 'Kurz erklärt', 'Beispiel'].map(function (x) { return h('th', {scope: 'col'}, x); }))), h('tbody', null, S2.bausteine.map(function (r) { return h('tr', null, h('th', {scope: 'row'}, r[0]), h('td', null, r[1]), h('td', null, r[2])); })))),
+    h('p', {class: 'small'}, S2.regelnHinweis), copyBlock('Grundregeln zum Kopieren', S2.regeln),
+    h('p', {class: 'small'}, 'Diesen Skill speicherst du als eigenen Skill oder als gespeicherte Anweisung. Wie das geht, steht unter „Anleitungen“.'), copyBlock('Skill „Recherche mit Quellen“', S2.skill),
+    h('h3', null, 'Konnektoren: vorher klären'), h('div', {class: 'tablewrap'}, h('table', {class: 'tbl'}, h('thead', null, h('tr', null, ['Konnektor', 'Nützlich für', 'Rechte, die ich gebe', 'Nicht anbinden'].map(function (x) { return h('th', {scope: 'col'}, x); }))), h('tbody', null, S2.konnektoren.map(function (r) { return h('tr', null, h('th', {scope: 'row'}, r[0]), h('td', null, r[1]), h('td', null, r[2]), h('td', null, r[3] || '–')); })))),
+    h('h3', null, 'Prüfliste vor jeder Verwendung'), h('fieldset', {class: 'checks'}, h('legend', {class: 'sr'}, 'Prüfliste'), S2.pruefliste.map(function (c) { return h('label', {class: 'chk'}, h('input', {type: 'checkbox'}), h('span', null, c)); })),
+    h('h3', null, 'Grenzen'), h('p', null, S2.grenzen)];
+}
 function houseText(x) {
   var e = x.einr, keys = {}, msg = h('span', {class: 'small', role: 'status'});
   x.cards.forEach(function (c) { (c.src || []).forEach(function (k) { keys[k] = 1; }); });
@@ -361,7 +391,7 @@ function houseText(x) {
     h('p', null, link('#haus/' + x.id, ['Zum Haus ', KD.icon('pfeil')], 'more')));
 }
 function viewBib() {
-  var tabs = [['inhalte', 'Inhalte'], ['prompts', 'Promptsammlung'], ['glossar', 'Glossar'], ['quellen', 'Quellen'], ['stand', 'Claude-Funktionen']], body = h('div', {class: 'bibbody'}), nav = h('div', {class: 'pills', role: 'group', 'aria-label': 'Bereiche der Bibliothek'});
+  var tabs = [['inhalte', 'Inhalte'], ['anleitungen', 'Anleitungen'], ['setup', 'Set-up-Vorlage'], ['trainerin', 'Set-up der Trainerin'], ['skills', 'Skill-Liste'], ['prompts', 'Promptsammlung'], ['glossar', 'Glossar'], ['links', 'Links'], ['quellen', 'Quellen'], ['stand', 'Claude-Funktionen']], body = h('div', {class: 'bibbody'}), nav = h('div', {class: 'pills', role: 'group', 'aria-label': 'Bereiche der Bibliothek'});
   var inp = h('input', {type: 'search', id: 'bibq', placeholder: 'Suchen …', autocomplete: 'off'}), count = h('p', {class: 'small', role: 'status'});
   inp.value = ui.q;
   function hit(str) { return !ui.q || str.toLowerCase().indexOf(ui.q.toLowerCase()) >= 0; }
@@ -370,6 +400,19 @@ function viewBib() {
     KD.clear(body); count.textContent = '';
     if (ui.q) { return search(); }
     if (ui.bib === 'inhalte') { KD.add(body, [h('h2', null, 'Inhalte nach Seminarblock'), KD.HOUSES.map(houseText)]); }
+    if (ui.bib === 'anleitungen') { KD.add(body, [h('h2', null, 'Anleitungen Schritt für Schritt'), h('p', {class: 'small'}, 'Menüpunkte geprüft am ' + KD.BIB_STAND + '. Claude ändert seine Oberfläche oft. Heißt etwas anders, hilft die verlinkte Hilfeseite weiter.'), KD.ANLEITUNGEN.map(guideCard)]); }
+    if (ui.bib === 'setup') { KD.add(body, setupView()); }
+    if (ui.bib === 'trainerin') { KD.add(body, [h('h2', null, 'Mein Set-up als Trainerin'), h('p', null, KD.TRAINERIN.intro), KD.TRAINERIN.gruppen.map(function (g) { return h('section', {class: 'panel slim'}, h('h3', null, g[0]), h('ul', null, g[1].map(function (x) { return h('li', null, x); }))); })]); }
+    if (ui.bib === 'skills') {
+      KD.add(body, [h('h2', null, 'Skill-Liste'), h('p', null, 'Mit diesen Skills fängst du an. Wie du einen Skill einschaltest oder hochlädst, steht unter „Anleitungen“.'),
+        h('div', {class: 'pgrid'}, KD.SKILLS.map(function (k) { return h('article', {class: 'pcard'}, h('h4', null, k.n, k.start ? h('span', {class: 'chip'}, 'Für den Start') : null), h('p', {class: 'small'}, k.q), h('p', null, k.w),
+          k.link ? h('p', null, k.dl ? link(k.link, [KD.icon('pfeil'), ' ZIP herunterladen'], 'btn ghost', {download: ''}) : link(k.link, k.link.replace('https://', ''), 'ext', {target: '_blank', rel: 'noopener noreferrer'})) : null,
+          k.haus ? h('p', null, link('#haus/' + k.haus, ['Zum Haus ', KD.icon('pfeil')], 'more')) : null); }))]);
+    }
+    if (ui.bib === 'links') {
+      var groups = []; KD.LINKS.forEach(function (l) { if (groups.indexOf(l.g) < 0) { groups.push(l.g); } });
+      KD.add(body, [h('h2', null, 'Links'), groups.map(function (g) { return h('section', null, h('h3', null, g), h('ul', {class: 'linklist'}, KD.LINKS.filter(function (l) { return l.g === g; }).map(function (l) { var ext = /^https?:/.test(l.u); return h('li', null, link(l.u, l.t, ext ? 'ext' : null, ext ? {target: '_blank', rel: 'noopener noreferrer'} : {download: ''}), ext ? h('span', {class: 'small'}, ' ' + l.u.replace('https://', '')) : null); }))); })]);
+    }
     if (ui.bib === 'prompts') {
       KD.add(body, [h('h2', null, 'Promptsammlung'), KD.PROMPT_GRUPPEN.map(function (g, gi) { return h('section', null, h('h3', null, g), h('div', {class: 'pgrid'}, KD.PROMPTS.filter(function (p) { return p.g === gi; }).map(promptCard))); })]);
     }
@@ -387,6 +430,8 @@ function viewBib() {
   function search() {
     var res = [];
     KD.HOUSES.forEach(function (x) { x.cards.forEach(function (c) { if (hit(c.k + ' ' + c.v)) { res.push(h('li', null, h('strong', null, c.k), ': ', c.v, ' ', link('#haus/' + x.id, x.name, 'more'))); } }); if (hit(x.einr.tpl + ' ' + x.einr.tplTitle)) { res.push(h('li', null, h('strong', null, 'Vorlage: ' + x.einr.tplTitle), ' ', link('#haus/' + x.id, x.name, 'more'))); } });
+    KD.ANLEITUNGEN.forEach(function (a) { if (hit(a.t + ' ' + a.steps.join(' ') + ' ' + a.tipp)) { res.push(h('li', null, h('strong', null, 'Anleitung: ' + a.t), ' ', btn('linkbtn', 'Öffnen', function () { ui.bib = 'anleitungen'; ui.q = ''; inp.value = ''; draw(); }))); } });
+    KD.SKILLS.forEach(function (k) { if (hit(k.n + ' ' + k.w)) { res.push(h('li', null, h('strong', null, 'Skill: ' + k.n), ': ', k.w)); } });
     KD.GLOSSAR.forEach(function (g) { if (hit(g[0] + ' ' + g[1])) { res.push(h('li', null, h('strong', null, 'Glossar: ' + g[0]), ': ', g[1])); } });
     var ps = KD.PROMPTS.filter(function (p) { return hit(p.t + ' ' + p.p + ' ' + p.w + ' ' + KD.PROMPT_GRUPPEN[p.g]); });
     Object.keys(KD.SRC).forEach(function (k) { var q = KD.SRC[k]; if (hit(q.kurz + ' ' + q.titel + ' ' + q.hg)) { res.push(h('li', null, h('strong', null, 'Quelle: '), q.titel, ' ', srcBadge(k))); } });

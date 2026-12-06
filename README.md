@@ -16,6 +16,8 @@ Für GitHub Pages: den Inhalt von ` ins Repository legen. Die leere Datei `.noje
 | daten/haeuser1.js`, `haeuser2.js` | Die 17 Häuser: Einstiegsfrage, Karten, Aufgaben, Vorlagen |
 | daten/quellen.js` | Quellen, Dorfbewohner:innen, Tipps, Prüfdatum |
 | daten/prompts.js` | Promptsammlung, Glossar, Stand der Tool-Angaben |
+| daten/bibliothek.js` | Anleitungen, Set-up-Vorlage, Set-up der Trainerin, Skill-Liste, Links |
+| downloads/humanizer-de.zip` | Skill humanizer-de zum Hochladen in Claude (MIT-Lizenz, Übersetzung von blader/humanizer) |
 | js/kern.js` | Lernstand, Dorfrunde, Spielstand-Code, Icons |
 | js/aufgaben.js` | Die acht Aufgabenarten |
 | js/figuren.js` | Infografiken |

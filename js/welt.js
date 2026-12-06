@@ -1107,6 +1107,7 @@ KD.World=(function(){
     var down=null;
     canvas.addEventListener('pointerdown',function(e){if(e.button>0){return;}down={x:e.clientX,y:e.clientY,t:Date.now()};});
     canvas.addEventListener('pointerup',function(e){if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<12&&Date.now()-down.t<700){tap(e.clientX,e.clientY);}down=null;});
+    canvas.addEventListener('pointercancel',function(){down=null;});
     var jid=null,jc=null;
     function jmove(e){var dx=e.clientX-jc.x,dy=e.clientY-jc.y,m=40,l=Math.hypot(dx,dy);if(l>m){dx*=m/l;dy*=m/l;}joyKnob.style.transform='translate('+dx+'px,'+dy+'px)';joy.x=dx/m;joy.z=dy/m;target=null;}
     function jend(e){if(e.pointerId===jid){jid=null;joy.x=joy.z=0;joyKnob.style.transform='';}}
