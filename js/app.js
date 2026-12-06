@@ -71,10 +71,12 @@ function helpBody() {
   var tut = ['Jedes Haus ist ein Block aus dem Seminar. Such dir eines auf der Karte aus oder lauf hin.', 'Im Haus: Einstiegsfrage, ein paar Karten zum Lesen, dann Aufgaben. Nichts ist gesperrt.', 'Beim ersten Fehlversuch bekommst du einen Hinweis, beim zweiten die Auflösung mit Begründung. Es gibt keine Uhr und keine Punkte.', 'Im Briefkasten auf dem Dorfplatz liegt die Dorfrunde: fünf Karten zum Wiederholen. Alles zum Nachlesen steht in der Bibliothek.'];
   return [h('h3', null, 'So geht es'), h('ol', {class: 'tut'}, tut.map(function (t) { return h('li', null, t); })),
     h('h3', null, 'Steuerung'),
-    h('div', {class: 'tablewrap'}, h('table', {class: 'tbl'}, h('thead', null, h('tr', null, ['Was', 'Tastatur', 'Finger', 'Maus'].map(function (x) { return h('th', {scope: 'col'}, x); }))),
-      h('tbody', null, rows.map(function (r) { return h('tr', null, h('th', {scope: 'row'}, r[0]), h('td', null, r[1]), h('td', null, r[2]), h('td', null, r[3])); })))),
+    h('div', {class: 'tablewrap'}, h('table', {class: 'tbl'}, h('thead', null, h('tr', null, ['Was', 'Tastatur', 'Finger', 'Maus'].map(function (x, i) { return h('th', {scope: 'col', class: HCOL[i]}, x); }))),
+      h('tbody', null, rows.map(function (r) { return h('tr', null, h('th', {scope: 'row'}, r[0]), h('td', {class: HCOL[1]}, r[1]), h('td', {class: HCOL[2]}, r[2]), h('td', {class: HCOL[3]}, r[3])); })))),
     h('p', {class: 'small'}, 'Das 3D-Dorf ist freiwillig. Alles geht auch über die Karte und die 2D-Ansicht (im Menü umschalten).')];
 }
+/* Spalten der Steuerungstabelle: Am Handy zeigt sie nur Finger, am Laptop Tastatur und Maus. */
+var HCOL = [null, 'c-fine', 'c-touch', 'c-fine'];
 function openHelp(from) { D.seenHelp = true; S.save(); openDlg('Hilfe', helpBody(), from); }
 
 function seg(label, opts, cur, fn) {
@@ -133,6 +135,14 @@ function mapSvg(curId) {
   posDot = s('circle', {cx: 0, cy: 19.8, r: 1.3, class: 'm-ich'}); posDot.setAttribute('visibility', 'hidden'); kids.push(posDot);
   return s('svg', {viewBox: '-39 -34 78 70', class: 'map', role: 'group', 'aria-label': 'Karte des Dorfs. Jedes Haus ist ein Link.'}, kids);
 }
+/* Am Handy sind die Häuser auf der Karte zu klein zum Antippen. Darum steht darunter dieselbe Liste mit großen Knöpfen. */
+function mapList() {
+  var next = S.nextHouse();
+  return h('ul', {class: 'maplist', 'aria-label': 'Alle Häuser'}, KD.HOUSES.map(function (x, n) {
+    var lv = S.level(x);
+    return h('li', null, link('#haus/' + x.id, [h('span', {class: 'mlnr lv' + lv, 'aria-hidden': 'true'}, String(n + 1)), h('span', null, x.name)], 'mlink' + (next && next.id === x.id ? ' next' : '') + (x.extra ? ' extra' : ''), {'aria-label': (n + 1) + ', ' + x.name + '. ' + LV[lv]}));
+  }));
+}
 function legend() { return h('ul', {class: 'legend'}, [['lv0', 'Bauplatz'], ['lv1', 'Fundament'], ['lv2', 'Gebaut'], ['lv3', 'Eingerichtet'], ['next', 'Empfohlen']].map(function (l) { return h('li', null, h('span', {class: 'lg ' + l[0], 'aria-hidden': 'true'}), l[1]); })); }
 
 /* ---------- Dorf ---------- */
@@ -148,7 +158,7 @@ function viewDorf() {
       next ? link('#haus/' + next.id, ['Weiter: ', next.name, ' ', KD.icon('pfeil')], 'btn') : h('p', {class: 'okline'}, KD.icon('haken'), ' Alle Seminarhäuser stehen.')),
     threeD ? h('section', {class: 'worldwrap', 'aria-label': '3D-Dorf'}, world) : null,
     h('div', {class: 'dorfgrid'},
-      h('section', {class: 'panel', 'aria-labelledby': 'map-h'}, h('h2', {id: 'map-h'}, 'Karte'), mapSvg(null), legend(),
+      h('section', {class: 'panel', 'aria-labelledby': 'map-h'}, h('h2', {id: 'map-h'}, 'Karte'), mapSvg(null), legend(), mapList(),
         h('p', {class: 'small'}, 'Nummern in Seminarreihenfolge. 15 bis 17 sind Zusatzhäuser zum Selbststudium.')),
       h('div', {class: 'stackcol'},
         h('section', {class: 'panel tipday', 'aria-labelledby': 'tip-h'}, h('h2', {id: 'tip-h'}, 'Tipp des Tages'), h('div', {class: 'npcsay'}, tn ? npcFace(tn) : null, h('div', null, h('p', {class: 'tip'}, tip.t), h('p', {class: 'small'}, tn ? tn.name + ', ' + tn.beruf : ''), KD.BYID[tip.haus] ? link('#haus/' + tip.haus, 'Mehr dazu: ' + KD.BYID[tip.haus].name, 'more') : null))),
